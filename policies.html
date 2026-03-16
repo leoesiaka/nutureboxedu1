@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policies & Safeguarding • Nurture Box Edu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;700&display=swap');
+        
+        :root {
+            --royal-purple: #5B21B6;
+            --gold: #D4AF37;
+            --burnt-orange: #EA580C;
+            --light-bg: #F8F4FF;
+            --glass: rgba(255,255,255,0.92);
+            --shadow: 0 25px 50px -12px rgb(91 33 182 / 0.18);
+            --transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height: 1.75;
+            color: #111827;
+            background: #fff;
+        }
+        .heading-font { font-family: 'DM Serif Display', serif; font-weight: 700; }
+
+        /* ==================== NAVBAR (EXACT FROM YOUR HOME) ==================== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15,23,42,0.04);
+            transition: all 300ms cubic-bezier(.2,.9,.2,1);
+            height: 92px;
+            display:flex;
+            align-items:center;
+        }
+        nav.scrolled {
+            height: 68px;
+            box-shadow: 0 14px 40px rgba(2,6,23,0.08);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+            width:100%;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .logo-wordmark {
+            height: clamp(36px, 15vw, 80px);
+            width: auto;
+            max-width: 320px;
+        }
+        .nav-menu {
+            display:flex;
+            gap:26px;
+            font-weight:600;
+            font-size:15px;
+        }
+        .nav-link {
+            color:#0f172a;
+            text-decoration:none;
+            padding:8px 6px;
+            border-radius:8px;
+            transition: all 180ms ease;
+        }
+        .nav-link:hover { color: var(--royal-purple); }
+        .cta {
+            background:var(--royal-purple);
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:700;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+        }
+
+        /* ==================== HERO – EXACT SAME STYLE YOU LOVED FROM ABOUT PAGE ==================== */
+        .policy-hero {
+            background: linear-gradient(180deg, #f1eefd 0%, #f8f4ff 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-burbles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .burble {
+            position: absolute;
+            border-radius: 48% 52% 40% 60%;
+            filter: blur(28px);
+            mix-blend-mode: screen;
+            opacity: 0.95;
+            animation: floatSlow 22s ease-in-out infinite;
+        }
+        .burble-1 { width: 820px; height: 520px; left: -15%; top: -10%; background: radial-gradient(circle at 30% 40%, rgba(91,33,182,0.95), rgba(234,88,12,0.25)); }
+        .burble-2 { width: 460px; height: 380px; right: 8%; top: 22%; background: radial-gradient(circle at 70% 30%, rgba(212,175,37,0.88), rgba(91,33,182,0.18)); animation-delay: 4s; }
+        .burble-3 { width: 180px; height: 180px; right: 18%; bottom: 28%; background: radial-gradient(circle, rgba(234,88,12,0.92), transparent); animation-delay: 8s; }
+        @keyframes floatSlow { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-28px) rotate(6deg); } }
+        
+        .policy-hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+        .hero-text h1 {
+            font-size: 64px;
+            line-height: 1.05;
+            color: #1f2937;
+            margin-bottom: 28px;
+        }
+        .hero-text p {
+            font-size: 24px;
+            color: #4b5563;
+            max-width: 520px;
+        }
+        .hero-image {
+            position: relative;
+            height: 620px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 40px 90px -20px rgba(91,33,182,0.35);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .hero-image:hover img { transform: scale(1.08); }
+
+        /* ==================== MAIN CONTENT – PREMIUM & TRUSTWORTHY ==================== */
+        section {
+            padding: 140px 0;
+        }
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .section-title {
+            font-size: 52px;
+            text-align: center;
+            margin-bottom: 24px;
+            color: var(--royal-purple);
+        }
+
+        /* ACCORDION STYLE – CLEAN & PROFESSIONAL */
+        .policy-accordion {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .accordion-item {
+            background: white;
+            margin-bottom: 16px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .accordion-header {
+            padding: 32px 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--royal-purple);
+        }
+        .accordion-header i {
+            font-size: 28px;
+            transition: transform 0.4s ease;
+        }
+        .accordion-item.active .accordion-header i {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            padding: 0 40px 40px;
+            display: none;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #374151;
+        }
+        .accordion-content ul {
+            padding-left: 24px;
+            margin-top: 16px;
+        }
+        .accordion-content li {
+            margin-bottom: 12px;
+        }
+
+        /* DOWNLOAD SECTION – BIG & PROMINENT */
+        .download-section {
+            background: linear-gradient(135deg, var(--royal-purple), #7c3aed);
+            color: white;
+            margin: 80px 40px;
+            border-radius: 48px;
+            padding: 100px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .download-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 70%);
+        }
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            color: var(--royal-purple);
+            padding: 22px 52px;
+            border-radius: 9999px;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+        .download-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        /* COMMITMENT BANNER */
+        .commitment {
+            background: #f8f4ff;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        /* FOOTER – EXACT MATCH */
+        .footer-top { background: #111827; color: white; padding: 80px 40px 60px; }
+        .main-footer { background: #0f172a; color: #cbd5e1; padding: 100px 40px 60px; }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+        .footer-bottom {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991px) {
+            .policy-hero-container { grid-template-columns: 1fr; }
+        }
+   
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* if you have other items beside the logo, keep this */
+  text-decoration: none;
+  color: var(--royal-purple); /* fallback for accessibility */
+}
+/* Big, responsive wordmark-only logo */
+.logo-wordmark {
+  height: clamp(6px, 15vw, 190px); /* adjust min/ideal/max height here */
+  width: auto;
+  max-width: 520px; /* prevents runaway width on ultra-wide screens */
+  display: block;
+  object-fit: contain;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+/* optional smaller tweaks for very small screens */
+@media (max-width: 420px) {
+  .nav-container { padding: 0 14px; }
+  .logo-wordmark { height: clamp(36px, 12vw, 80px); max-width: 280px; }
+}
+        /* Desktop menu */
+        .nav-menu {
+            display:flex;
+            gap:26px;
+            align-items:center;
+            font-weight:600;
+            font-size:15px;
+        }
+        .nav-link, .nav-btn-link {
+            color:#0f172a;
+            text-decoration:none;
+            padding:8px 6px;
+            border-radius:8px;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            transition: all 180ms ease;
+        }
+        .nav-link:focus, .nav-link:hover, .nav-btn-link:focus, .nav-btn-link:hover {
+            color: var(--royal-purple);
+            outline: none;
+            transform: translateY(-1px);
+        }
+        /* Dropdown (accessible) */
+        .dropdown {
+            position:relative;
+        }
+        .dropdown > button {
+            background:transparent;
+            border:0;
+            padding:8px 10px;
+            cursor:pointer;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            font-weight:600;
+            color:#0f172a;
+            border-radius:8px;
+        }
+        .dropdown > button:focus {
+            box-shadow: 0 0 0 4px rgba(91,33,182,0.08);
+        }
+        .dropdown-panel {
+            position:absolute;
+            top:calc(100% + 12px);
+            left:0;
+            min-width: 360px;
+            background:white;
+            border-radius:18px;
+            padding:18px;
+            box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+            transform-origin: top left;
+            opacity:0;
+            visibility:hidden;
+            transform: translateY(8px) scale(.98);
+            transition: all 210ms cubic-bezier(.2,.9,.2,1);
+            z-index:999;
+        }
+        .dropdown[data-open="true"] .dropdown-panel {
+            opacity:1;
+            visibility:visible;
+            transform: translateY(0) scale(1);
+        }
+        .dropdown-grid {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:12px 18px;
+            align-items:start;
+        }
+        .dropdown-grid a {
+            display:block;
+            padding:8px 6px;
+            color:#334155;
+            text-decoration:none;
+            border-radius:8px;
+            transition: all 160ms ease;
+            font-weight:500;
+            font-size:14.5px;
+        }
+        .dropdown-grid a:hover, .dropdown-grid a:focus {
+            color: var(--burnt-orange);
+            padding-left:10px;
+        }
+        /* Right-side nav buttons */
+        .nav-utilities {
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .cta {
+            background:var(--royal-purple);
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:700;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+        }
+        .cta.secondary {
+            background:transparent;
+            color:var(--royal-purple);
+            border:2px solid rgba(91,33,182,0.12);
+            padding:8px 14px;
+            font-weight:700;
+        }
+        .phone {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            color:var(--royal-purple);
+            font-weight:700;
+            font-size:14px;
+            text-decoration:none;
+        }
+        /* Hamburger (mobile) */
+        .hamburger {
+            display:none;
+            width:44px;
+            height:44px;
+            border-radius:10px;
+            align-items:center;
+            justify-content:center;
+            cursor:pointer;
+            font-size:18px;
+            color:var(--royal-purple);
+            background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03));
+            border:1px solid rgba(91,33,182,0.06);
+        }
+        /* Mobile: off-canvas */
+        .mobile-drawer {
+            position:fixed;
+            inset:0;
+            display:none;
+            z-index:20000;
+        }
+        .mobile-backdrop {
+            position:absolute; inset:0; background:rgba(2,6,23,0.4); opacity:0; transition:opacity 180ms ease;
+        }
+        .mobile-panel {
+            position:absolute;
+            right:0;
+            top:0;
+            height:100%;
+            width:340px;
+            max-width:92%;
+            background:white;
+            box-shadow: -20px 0 50px rgba(2,6,23,0.18);
+            transform: translateX(18%);
+            transition: transform 240ms cubic-bezier(.2,.9,.2,1);
+            padding:24px;
+            overflow:auto;
+        }
+        .mobile-drawer[data-open="true"] { display:block; }
+        .mobile-drawer[data-open="true"] .mobile-backdrop { opacity:1; }
+        .mobile-drawer[data-open="true"] .mobile-panel { transform: translateX(0); }
+        .mobile-close {
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            width:44px;
+            height:44px;
+            border-radius:10px;
+            background:#f3f4f6;
+            cursor:pointer;
+        }
+        .mobile-section { margin-top:18px; }
+        .mobile-link {
+            display:block;
+            padding:12px 6px;
+            color:#0f172a;
+            text-decoration:none;
+            font-weight:600;
+            border-radius:8px;
+        }
+        .mobile-toggle {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            width:100%;
+            cursor:pointer;
+            gap:8px;
+            padding:10px 6px;
+            border-radius:8px;
+        }
+        .mobile-sublist { display:none; padding-left:14px; margin-top:6px; }
+        .mobile-sublist a { display:block; padding:8px 0; color:#334155; text-decoration:none; font-weight:500; }
+        /* small responsiveness */
+        @media (max-width: 991px) {
+            .nav-menu { display:none; }
+            .hamburger { display:flex; }
+        }
+        
+        .nav-link {
+            color: #111827;
+            text-decoration: none;
+            position: relative;
+            padding: 8px 0;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--royal-purple), var(--burnt-orange));
+            transition: width 0.4s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        /* =========================
+   PHONE (max-width: 420px)
+   ========================= */
+@media (max-width: 420px) {
+
+  .download-section {
+    margin: 40px 16px;
+    padding: 50px 24px;
+    border-radius: 28px;
+  }
+
+  .download-section h2 {
+    font-size: 26px !important;
+    margin-bottom: 16px !important;
+    line-height: 1.2;
+  }
+
+  .download-section p {
+    font-size: 16px !important;
+    margin-bottom: 28px !important;
+    line-height: 1.6;
+  }
+
+  .download-btn {
+    font-size: 16px;
+    padding: 16px 28px;
+    gap: 10px;
+  }
+
+}
+
+
+/* =========================
+   iPAD PORTRAIT
+   ========================= */
+@media (min-width: 421px) and (max-width: 768px) {
+
+  .download-section {
+    margin: 60px 30px;
+    padding: 70px 40px;
+    border-radius: 36px;
+  }
+
+  .download-section h2 {
+    font-size: 32px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .download-section p {
+    font-size: 18px !important;
+    margin-bottom: 32px !important;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .download-btn {
+    font-size: 18px;
+    padding: 18px 36px;
+  }
+
+}
+
+
+/* =========================
+   iPAD LANDSCAPE
+   ========================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .download-section {
+    margin: 70px 36px;
+    padding: 90px 50px;
+  }
+
+  .download-section h2 {
+    font-size: 36px !important;
+  }
+
+  .download-section p {
+    font-size: 19px !important;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .download-btn {
+    font-size: 19px;
+    padding: 20px 44px;
+  }
+
+}
+    </style>
+</head>
+<body>
+
+<nav id="navbar" aria-label="Primary">
+  <div class="nav-container">
+    <a href="#" class="logo" aria-label="Nurture Box Edu home">
+      <img src="images/logo.png" alt="Nurture Box Edu" class="logo-wordmark" />
+    </a>
+
+    <div class="nav-menu" role="menubar" aria-label="Main menu">
+      <a href="index.html" class="nav-link" role="menuitem" tabindex="0">Home</a>
+      <a href="about.html" class="nav-link" role="menuitem" tabindex="0">About Us</a>
+
+      <div class="dropdown" data-open="false">
+        <button aria-haspopup="true" aria-expanded="false" class="focus-ring" id="subjects-toggle">
+          Courses <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:12px;"></i>
+        </button>
+       <div class="dropdown-panel" role="menu" aria-labelledby="subjects-toggle">
+  <div class="dropdown-grid" role="group" aria-label="Subjects list">
+
+    <a href="courses.html#maths" role="menuitem">Mathematics</a>
+    <a href="courses.html#english" role="menuitem">English</a>
+    <a href="courses.html#ela" role="menuitem">ELA</a>
+    <a href="courses.html#science" role="menuitem">Science</a>
+    <a href="courses.html#history" role="menuitem">History</a>
+    <a href="courses.html#social" role="menuitem">Social Studies</a>
+    <a href="courses.html#elevenplus" role="menuitem">11+ Exam</a>
+    <a href="courses.html#ks2" role="menuitem">KS2 SATs</a>
+    <a href="courses.html#gcse" role="menuitem">GCSE</a>
+    <a href="courses.html#alevel" role="menuitem">A Level</a>
+    <a href="courses.html#sat" role="menuitem">SAT</a>
+    <a href="courses.html#gmas" role="menuitem">GMAS</a>
+    <a href="courses.html#kangaroo" role="menuitem">Math Kangaroo</a>
+
+  </div>
+</div>
+      </div>
+
+      <a href="work.html" class="nav-link" role="menuitem" tabindex="0">How It Works</a>
+      <a href="policies.html" class="nav-link" role="menuitem" tabindex="0">Policies</a>
+      <a href="blog.html" class="nav-link" role="menuitem" tabindex="0">Blog</a>
+    </div>
+
+<div class="nav-utilities">
+  <a href="https://wa.me/2349077755476" class="cta" aria-label="Book a Free Trial" style="margin-top:-2px;">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial
+  </a>
+</div>
+
+    <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE / TABLET OFF-CANVAS DRAWER -->
+<div id="mobile-drawer" class="mobile-drawer" data-open="false" aria-hidden="true">
+  <div class="mobile-backdrop" id="mobile-backdrop" tabindex="-1"></div>
+
+  <aside class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <header class="mobile-panel-header">
+      <!-- ONLY logo image here as requested -->
+      <a href="#" class="mobile-logo-link" aria-label="Nurture Box Edu home">
+        <img src="images/logo.png" alt="Nurture Box Edu" class="mobile-logo" />
+      </a>
+      <button id="mobile-close" class="mobile-close" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </header>
+
+    <nav class="mobile-nav" role="menu" aria-label="Mobile main menu">
+      <!-- Top-level links: no icons, left aligned to the panel padding -->
+      <a class="mobile-link" href="index.html" role="menuitem" tabindex="0">Home</a>
+      <a class="mobile-link" href="about.html" role="menuitem" tabindex="0">About Us</a>
+
+      <!-- Courses accordion: icons only inside the dropdown items -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-toggle" aria-expanded="false" aria-controls="m-subjects" id="m-subjects-toggle">
+          <span class="toggle-label">Courses</span>
+          <span class="chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+        </button>
+<div id="m-subjects" class="mobile-sublist" role="group" aria-labelledby="m-subjects-toggle" aria-hidden="true">
+
+  <a class="mobile-sublink" href="courses.html#maths">
+    <span class="sublink-icon"><i class="fas fa-calculator"></i></span> Mathematics
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#english">
+    <span class="sublink-icon"><i class="fas fa-book-open"></i></span> English
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#ela">
+    <span class="sublink-icon"><i class="fas fa-pen-nib"></i></span> ELA
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#science">
+    <span class="sublink-icon"><i class="fas fa-flask"></i></span> Science
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#history">
+    <span class="sublink-icon"><i class="fas fa-landmark"></i></span> History
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#social">
+    <span class="sublink-icon"><i class="fas fa-users"></i></span> Social Studies
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#elevenplus">
+    <span class="sublink-icon"><i class="fas fa-graduation-cap"></i></span> 11+ Exam
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#ks2">
+    <span class="sublink-icon"><i class="fas fa-clipboard-list"></i></span> KS2 SATs
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#gcse">
+    <span class="sublink-icon"><i class="fas fa-award"></i></span> GCSE
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#alevel">
+    <span class="sublink-icon"><i class="fas fa-university"></i></span> A Level
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#sat">
+    <span class="sublink-icon"><i class="fas fa-file-signature"></i></span> SAT
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#gmas">
+    <span class="sublink-icon"><i class="fas fa-chalkboard-teacher"></i></span> GMAS
+  </a>
+
+  <a class="mobile-sublink" href="courses.html#kangaroo">
+    <span class="sublink-icon"><i class="fas fa-paw"></i></span> Math Kangaroo
+  </a>
+
+</div>
+      </div>
+
+      <a class="mobile-link" href="work.html" role="menuitem" tabindex="0">How It Works</a>
+      <a class="mobile-link" href="policies.html" role="menuitem" tabindex="0">Policies</a>
+      <a class="mobile-link" href="blog.html" role="menuitem" tabindex="0">Blog</a>
+
+      <!-- Book a Free Trial placed directly under all links, full-width and left-aligned -->
+      <div class="mobile-cta-wrap">
+        <a href="https://wa.me/2349077755476" class="mobile-cta" aria-label="Book a Free Trial (mobile)"><i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial</a>
+      </div>
+    </nav>
+
+    <!-- footer removed phones block as requested -->
+  </aside>
+</div>
+
+<style>
+:root{
+  --royal-purple: #5b21b6;
+  --burnt-orange: #ff7a18;
+  --muted: #6b7280;
+  --panel-bg: #ffffff;
+}
+
+/* top-level nav container */
+.nav-container{ max-width:1200px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.logo-wordmark{ height:56px; width:auto; object-fit:contain; transition:height .18s ease; }
+
+.hamburger{ display:none; width:44px; height:44px; border-radius:10px; align-items:center; justify-content:center; cursor:pointer; background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03)); border:1px solid rgba(91,33,182,0.06); color:var(--royal-purple); }
+
+/* MOBILE DRAWER STYLES */
+.mobile-drawer{ position:fixed; inset:0; display:none; z-index:99999; font-family:inherit; }
+.mobile-backdrop{ position:absolute; inset:0; background:rgba(2,6,23,0.42); opacity:0; transition:opacity .18s ease; }
+/* Default (Desktop) */
+.logo-wordmark {
+  height: clamp(60px, 15vw, 190px) !important;
+  width: auto !important;
+  max-width: 520px !important;
+  display: block !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  .logo-wordmark {
+    height: clamp(140px, 30vw, 200px) !important;
+    max-width: 420px !important;
+    width: auto !important;
+  }
+}
+
+/* iPad / Tablets */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .logo-wordmark {
+    height: clamp(160px, 26vw, 220px) !important;
+    max-width: 500px !important;
+    width: auto !important;
+  }
+}
+.mobile-panel{
+  position:fixed;
+  right:0;
+  top:0;
+  height:100vh;
+  width:380px;
+  max-width:92%;
+  background:var(--panel-bg);
+  box-shadow:-28px 8px 60px rgba(2,6,23,0.18);
+  transform:translateX(18%);
+  transition:transform .24s cubic-bezier(.2,.9,.2,1);
+  padding:22px 18px; /* left padding controls where links align */
+  overflow:auto;
+  border-top-left-radius:14px;
+  border-bottom-left-radius:14px;
+}
+
+/* show states */
+.mobile-drawer[data-open="true"]{ display:block; }
+.mobile-drawer[data-open="true"] .mobile-backdrop{ opacity:1; }
+.mobile-drawer[data-open="true"] .mobile-panel{ transform:translateX(0); }
+
+/* header */
+.mobile-panel-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid #eef2f6; }
+.mobile-logo{ display:block; width:160px; height:auto; object-fit:contain; }
+
+/* close button */
+.mobile-close{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#f3f4f6; border:0; cursor:pointer; }
+
+/* NAV LINKS - LEFT ALIGNED */
+.mobile-nav{ display:flex; flex-direction:column; gap:6px; margin-top:16px; padding:12px 0 8px 0; } /* no left padding so anchors start at panel's left padding */
+.mobile-link{
+  display:block;
+  text-decoration:none;
+  padding:12px 8px;   /* small horizontal padding but left edge aligned with panel */
+  border-radius:10px;
+  font-weight:700;
+  color:#0f172a;
+  background:transparent;
+  transition: all .14s ease;
+  text-align:left;
+  width:100%;
+}
+.mobile-link:hover, .mobile-link:focus{
+  transform:translateX(6px);
+  color:var(--royal-purple);
+  background:linear-gradient(90deg, rgba(91,33,182,0.04), rgba(255,122,24,0.02));
+  outline:none;
+}
+
+/* =========================
+   IMPROVED COURSES SUBLIST
+   Keeps perfect left-alignment and smooth open/close animation.
+   ========================= */
+.mobile-accordion { width:100%; }
+.mobile-accordion-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:12px;
+  background:transparent;
+  border:0;
+  padding:12px 8px;           /* match mobile-link padding for perfect alignment */
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  color:#0f172a;
+}
+.mobile-accordion-toggle .toggle-label{ flex:1; text-align:left; } /* keep label flush left */
+.mobile-accordion-toggle .chev{ transition: transform .18s ease; color:var(--muted);}
+
+/* animated collapse: default closed */
+.mobile-sublist{
+  display:block; /* always in flow — visibility controlled via max-height for animation */
+  margin-top:6px;
+  padding:0;
+  border-radius:8px;
+  background:transparent;
+  border-left:4px solid rgba(91,33,182,0.06); /* subtle visual connection to parent */
+  box-sizing:border-box;
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .28s ease, padding .18s ease;
+}
+
+/* when opened, we set aria-hidden="false" and JS sets max-height to scrollHeight */
+.mobile-sublist[aria-hidden="false"]{
+  padding:8px 6px 10px 6px;
+}
+
+/* sublink: aligned to the same left gutter as top-level links */
+.mobile-sublink{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 8px 10px 18px; /* left padding keeps text aligned under main link label */
+  margin:0;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  background:transparent;
+  transition: all .14s ease;
+  width:100%;
+}
+.mobile-sublink .sublink-icon{
+  width:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--royal-purple);
+  font-size:14px;
+  margin-left:0;
+}
+.mobile-sublink:hover, .mobile-sublink:focus{
+  transform:translateX(6px);
+  color:var(--burnt-orange);
+  background:rgba(91,33,182,0.02);
+}
+
+/* Book CTA directly under links (full width) */
+.mobile-cta-wrap{ margin-top:12px; padding-top:10px; border-top:1px solid #eef2f6; }
+.mobile-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+  background:linear-gradient(90deg,var(--royal-purple),var(--burnt-orange));
+  color:#fff;
+  padding:14px 16px;
+  font-weight:800;
+  border-radius:12px;
+  text-decoration:none;
+  width:100%;
+  box-shadow:0 8px 24px rgba(91,33,182,0.08);
+}
+
+/* responsive: show hamburger and enlarge logo at tablet/phone widths */
+@media (max-width:1024px){
+  .nav-menu{ display:none; }
+  .nav-utilities{ display:none; }
+  .hamburger{ display:flex; }
+  .logo-wordmark{ height:84px; max-width:420px; }   /* increased logo size on tablet */
+  .mobile-logo{ width:180px; }
+}
+@media (max-width:420px){
+  .logo-wordmark{ height:96px; max-width:360px; }
+  .mobile-panel{ width:94%; padding:18px 14px; }
+  .mobile-logo{ width:150px; }
+}
+</style>
+
+<script>
+/* Mobile drawer & Courses accordion (fragment) — improved behavior for the Courses sublist */
+const drawer = document.getElementById('mobile-drawer');
+const backdrop = document.getElementById('mobile-backdrop');
+const hamburger = document.getElementById('hamburger');
+const mobileClose = document.getElementById('mobile-close');
+const accordionToggle = document.getElementById('m-subjects-toggle');
+const mobileSublist = document.getElementById('m-subjects');
+const focusableSelector = '.mobile-panel a, .mobile-panel button';
+
+/* open/close */
+function openDrawer(){
+  drawer.setAttribute('data-open','true');
+  drawer.setAttribute('aria-hidden','false');
+  hamburger.setAttribute('aria-expanded','true');
+  const f = drawer.querySelector(focusableSelector);
+  if (f) f.focus();
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focus', trapFocus, true);
+}
+function closeDrawer(){
+  drawer.setAttribute('data-open','false');
+  drawer.setAttribute('aria-hidden','true');
+  hamburger.setAttribute('aria-expanded','false');
+  // close the accordion when closing drawer for predictable state
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+  hamburger.focus();
+  document.removeEventListener('keydown', onKeydown);
+  document.removeEventListener('focus', trapFocus, true);
+}
+
+/* handlers */
+if (hamburger) hamburger.addEventListener('click', ()=>{ const open = drawer.getAttribute('data-open') === 'true'; open ? closeDrawer() : openDrawer(); });
+if (mobileClose) mobileClose.addEventListener('click', closeDrawer);
+if (backdrop) backdrop.addEventListener('click', closeDrawer);
+function onKeydown(e){ if (e.key === 'Escape') closeDrawer(); }
+function trapFocus(e){
+  if (!drawer || drawer.getAttribute('data-open') !== 'true') return;
+  if (!drawer.contains(e.target)){
+    e.stopPropagation();
+    const f = drawer.querySelector(focusableSelector);
+    if (f) f.focus();
+  }
+}
+
+/* Improved accordion toggle: smooth height animation and aligned layout */
+if (accordionToggle && mobileSublist){
+  // helper to open/close with animation
+  function setSublistOpen(open){
+    accordionToggle.setAttribute('aria-expanded', String(open));
+    mobileSublist.setAttribute('aria-hidden', String(!open));
+    if (open){
+      // allow content to determine height for smooth expansion
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+      // rotate chevron visually
+      accordionToggle.querySelector('.chev').style.transform = 'rotate(-180deg)';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+      accordionToggle.querySelector('.chev').style.transform = '';
+    }
+  }
+
+  // click handler
+  accordionToggle.addEventListener('click', ()=>{
+    const isOpen = accordionToggle.getAttribute('aria-expanded') === 'true';
+    setSublistOpen(!isOpen);
+  });
+
+  // keyboard activate
+  accordionToggle.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accordionToggle.click(); } });
+
+  // initialize closed
+  setSublistOpen(false);
+
+  // when images/fonts change size, re-calc max-height if open
+  window.addEventListener('resize', ()=>{
+    if (mobileSublist.getAttribute('aria-hidden') === 'false'){
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+    }
+
+    // on desktop resize, fully reset drawer/accordion states
+    if (window.innerWidth > 1024){
+      closeDrawer();
+    }
+  });
+}
+
+/* initial states */
+document.addEventListener('DOMContentLoaded', ()=>{
+  if (drawer){ drawer.setAttribute('data-open','false'); drawer.setAttribute('aria-hidden','true'); }
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+});
+</script>
+<!-- ==================== JAVASCRIPT (THIS IS WHAT WAS MISSING!) ==================== -->
+<script>
+   // === DROPDOWN FUNCTIONALITY ===
+   (function(){
+       const dropdowns = document.querySelectorAll('.dropdown');
+       dropdowns.forEach(drop => {
+           const btn = drop.querySelector('button');
+           const panel = drop.querySelector('.dropdown-panel');
+
+           function setOpen(isOpen) {
+               drop.setAttribute('data-open', isOpen ? 'true' : 'false');
+               btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+           }
+
+           // Hover
+           drop.addEventListener('mouseenter', () => setOpen(true));
+           drop.addEventListener('mouseleave', () => setOpen(false));
+
+           // Click toggle
+           btn.addEventListener('click', (e) => {
+               e.stopImmediatePropagation();
+               const isOpen = drop.getAttribute('data-open') === 'true';
+               setOpen(!isOpen);
+           });
+
+           // Keyboard support
+           btn.addEventListener('keydown', (e) => {
+               if (e.key === 'Escape') setOpen(false);
+           });
+       });
+   })();
+
+   // Optional: close dropdown when clicking outside
+   document.addEventListener('click', (e) => {
+       if (!e.target.closest('.dropdown')) {
+           document.querySelectorAll('.dropdown').forEach(d => {
+               d.setAttribute('data-open', 'false');
+           });
+       }
+   });
+</script>
+   <!-- Policy Hero — compact, consistent with the About page you liked
+     - Reduced heading size and tightened spacing
+     - Shortened paragraph copy for clarity
+     - Lowered image height so the hero reads as a true "hero", not a full-screen panel
+     - Toned down burbles so they accent instead of dominate
+     - Responsive tweaks and ARIA touches
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Policies — Hero (Improved)</title>
+  <style>
+    :root{
+      --royal-purple:#5b21b6;
+      --burnt-orange:#ea580c;
+      --gold:#d4af37;
+      --shadow-soft: 0 18px 45px rgba(16,24,40,0.06);
+      --transition: 280ms cubic-bezier(.2,.9,.3,1);
+      --max-width:1280px;
+    }
+
+    .policy-hero{
+      background: linear-gradient(180deg,#f1eefd 0%,#f8f4ff 100%);
+      padding:88px 0 56px;           /* reduced vertical padding */
+      position:relative;
+      overflow:hidden;
+      min-height:520px;             /* lowered from 680px */
+      display:flex; align-items:center;
+      font-family:Inter, system-ui, sans-serif;
+    }
+
+    .hero-burbles{ position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .burble{ position:absolute; border-radius:48% 52% 40% 60%; filter:blur(16px); mix-blend-mode:screen; opacity:0.85; animation:floatSlow 22s ease-in-out infinite; }
+    .burble-1{ width:620px; height:420px; left:-12%; top:-8%; background:radial-gradient(circle at 30% 40%, rgba(91,33,182,0.95), rgba(234,88,12,0.18)); }
+    .burble-2{ width:420px; height:340px; right:6%; top:22%; background:radial-gradient(circle at 70% 30%, rgba(212,175,37,0.85), rgba(91,33,182,0.14)); animation-delay:3s; }
+    .burble-3{ width:140px; height:140px; right:16%; bottom:24%; background:radial-gradient(circle, rgba(234,88,12,0.92), transparent); animation-delay:6s; }
+    @keyframes floatSlow{ 0%,100%{ transform:translateY(0) rotate(-4deg); } 50%{ transform:translateY(-20px) rotate(6deg); } }
+
+    .policy-hero-container{ max-width:var(--max-width); margin:0 auto; padding:0 28px; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; position:relative; z-index:3; }
+
+    .hero-text h1{ font-size:clamp(34px,4.8vw,48px); line-height:1.05; color:#111827; margin:0 0 18px; font-weight:700; }
+    .hero-text p{ font-size:17px; color:#4b5563; max-width:520px; margin:0; }
+
+    .cta{ display:inline-flex; align-items:center; gap:10px; background:var(--royal-purple); color:white; padding:12px 26px; border-radius:9999px; text-decoration:none; font-weight:700; margin-top:22px; box-shadow:var(--shadow-soft); }
+
+    .hero-image{ position:relative; height:420px; border-radius:20px; overflow:hidden; box-shadow:0 36px 80px -18px rgba(91,33,182,0.30); }
+    .hero-image img{ width:100%; height:100%; object-fit:cover; transition:transform 1s cubic-bezier(.34,1.56,.64,1); display:block; }
+    .hero-image:hover img{ transform:scale(1.06); }
+
+    /* small screens: stack and shrink image */
+    @media (max-width:900px){
+      .policy-hero-container{ grid-template-columns:1fr; gap:28px; padding:0 20px; }
+      .hero-image{ height:320px; }
+      .hero-text h1{ font-size:28px; }
+    }
+    @media (max-width:480px){
+      .policy-hero{ padding:48px 0 40px; min-height: auto; }
+      .hero-image{ height:220px; }
+      .hero-text p{ font-size:15px; }
+      .burble{ display:none; } /* hide decorative burbles on very small screens */
+    }
+
+
+    
+/* ===================== PHONE / MOBILE (max-width: 767px) ===================== */
+@media (max-width: 767px) {
+
+  /* NAVBAR – full mobile experience */
+  .nav-container { padding: 0 16px; }
+  .logo-wordmark { height: clamp(36px, 10vw, 52px); max-width: 240px; }
+  .cta { padding: 10px 18px; font-size: 15px; }
+  .hamburger { width: 42px; height: 42px; font-size: 20px; }
+
+  /* HERO – super clean */
+  .hero { padding: 64px 0 40px; }
+  .hero-container { padding: 0 20px; }
+  .hero-text h1 { font-size: 34px; line-height: 1.1; }
+  .hero-text p { font-size: 18px; }
+  .hero-buttons { flex-direction: column; gap: 12px; }
+  .btn-primary-hero, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+    font-size: 17px;
+  }
+  .hero-collage { display: none !important; } /* clean on phone */
+  .hero-burbles { display: none; }
+
+  /* SERVICES – single column + bigger cards */
+  .nb-services-grid { grid-template-columns: 1fr; gap: 20px; }
+  .nb-service-card { padding: 32px 24px; }
+  .nb-services-title { font-size: 28px; }
+  .nb-view-services-btn { width: 100%; padding: 16px; font-size: 16px; }
+
+  /* HOW IT WORKS – fully stacked, no overlap */
+  .how-inner { grid-template-columns: 1fr; gap: 40px; }
+  .how-ring-wrap { order: 2; width: 280px; height: 280px; margin: 0 auto; }
+  .how-left, .how-right { order: 3; text-align: center; justify-items: center; padding: 0; }
+  .how-step { transform: none !important; }
+  .how-step h3 { font-size: 17px; }
+  .node { width: 72px; height: 72px; }
+  .node .node-icon { font-size: 22px; }
+  .node-label { display: block !important; bottom: -42px; font-size: 13px; }
+
+  /* SUPPORT */
+  .support-section { padding: 80px 0; }
+  .support-image { max-height: 280px; }
+  .support-tags { flex-direction: column; }
+  .support-pill { max-width: 100%; }
+
+  /* IMPACT – fully stacked */
+  .impact-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 190px;
+    gap: 18px;
+  }
+  .impact-title { font-size: 28px; }
+  .t6 .cta { font-size: 15px; padding: 12px 20px; }
+
+  /* TRUSTED BY PARENTS */
+  .trusted-grid > div { padding: 0 20px; }
+  .trusted-grid img { border-radius: 24px; }
+
+  /* TESTIMONIAL */
+  .testimonial-container { padding: 0 20px; gap: 40px; }
+  .testimonial-right { font-size: 19px; line-height: 1.55; }
+  .testimonial-controls { bottom: -40px; }
+
+  /* FOOTER */
+
+  .footer-top-content { flex-direction: column; text-align: center; gap: 32px; }
+  .footer-btn { width: 100%; justify-content: center; }
+  .footer-bottom { font-size: 13px; padding: 24px 16px; }
+}
+
+/* Extra small phones (≤ 480px) – final polish */
+@media (max-width: 480px) {
+  .hero-text h1 { font-size: 31px; }
+  .nb-services-title { font-size: 26px; }
+  .how-title { font-size: 26px; }
+  .how-subtitle { font-size: 15px; }
+  .impact-title { font-size: 26px; }
+}
+</style>
+  </style>
+</head>
+<body>
+
+  <section class="policy-hero" aria-label="Policies hero">
+    <div class="hero-burbles" aria-hidden="true">
+      <div class="burble burble-1"></div>
+      <div class="burble burble-2"></div>
+      <div class="burble burble-3"></div>
+    </div>
+
+    <div class="policy-hero-container">
+      <div class="hero-text">
+        <h1>Our policies &amp; safeguarding</h1>
+        <p>At NurtureBox Edu, every decision centres on child safety, wellbeing and trust. Read our framework to understand how we protect and support learners.</p>
+
+        <a href="#safeguarding" class="cta">Read Our Framework <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="hero-image" role="img" aria-label="Safe learning environment">
+        <img src="images/How Poor Vision Affects Learning by a Child’s Grade Level.jfif" alt="Students learning in a safe environment" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
+
+    <!-- INTRODUCTION -->
+    <section id="safeguarding" style="background:#f8f4ff;">
+        <div class="section-container">
+            <h2 class="section-title heading-font">Our Safeguarding Policy Framework</h2>
+            <p style="text-align:center; font-size:21px; max-width:860px; margin:0 auto 80px; color:#4b5563;">
+                The following policies guide all Nurturebox Edu operations, staff conduct, and service delivery.
+            </p>
+        </div>
+    </section>
+
+    <!-- ACCORDION POLICIES -->
+    <section style="background:white;">
+        <div class="section-container">
+            <div class="policy-accordion">
+
+                <!-- 1. CHILD PROTECTION -->
+                <div class="accordion-item" id="item1">
+                    <div class="accordion-header" onclick="toggleAccordion(1)">
+                        <span><i class="fas fa-shield-alt" style="margin-right:16px;"></i>1. Child Protection &amp; Safeguarding Policy</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content" id="content1">
+                        <p>Nurturebox Edu Ltd places the safety and welfare of children at the centre of all operations.</p>
+                        <p>We are committed to:</p>
+                        <ul>
+                            <li>Providing a safe and respectful online learning environment</li>
+                            <li>Preventing harm, abuse, neglect, and exploitation</li>
+                            <li>Responding promptly to safeguarding concerns</li>
+                            <li>Ensuring staff understand their safeguarding responsibilities</li>
+                        </ul>
+                        <p><strong>Key safeguarding practices include:</strong></p>
+                        <ul>
+                            <li>Tutor screening and professional vetting</li>
+                            <li>Safeguarding awareness training</li>
+                            <li>Recorded learning sessions for quality and safety monitoring</li>
+                            <li>Clear reporting procedures for concerns</li>
+                            <li>Parent communication and transparency</li>
+                        </ul>
+                        <p>Any safeguarding concern is treated seriously and handled in accordance with safeguarding best practice procedures.</p>
+                    </div>
+                </div>
+
+                <!-- 2. WHISTLEBLOWING -->
+                <div class="accordion-item" id="item2">
+                    <div class="accordion-header" onclick="toggleAccordion(2)">
+                        <span><i class="fas fa-bullhorn" style="margin-right:16px;"></i>2. Whistleblowing Policy</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content" id="content2">
+                        <p>Nurturebox Edu encourages a culture of honesty, transparency, and accountability.</p>
+                        <p>Staff, tutors, parents, and stakeholders may raise concerns regarding:</p>
+                        <ul>
+                            <li>Unsafe practices</li>
+                            <li>Professional misconduct</li>
+                            <li>Safeguarding issues</li>
+                            <li>Ethical violations</li>
+                            <li>Breaches of company policy</li>
+                        </ul>
+                        <p>Individuals can report concerns confidentially without fear of retaliation. All reports are handled objectively and investigated fairly and appropriately.</p>
+                    </div>
+                </div>
+
+                <!-- 3. DATA PROTECTION -->
+                <div class="accordion-item" id="item3">
+                    <div class="accordion-header" onclick="toggleAccordion(3)">
+                        <span><i class="fas fa-lock" style="margin-right:16px;"></i>3. Data Protection Policy</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content" id="content3">
+                        <p>We are committed to protecting personal information and maintaining confidentiality in line with applicable data protection regulations.</p>
+                        <p>We ensure:</p>
+                        <ul>
+                            <li>Secure handling of personal data</li>
+                            <li>Limited access to authorised personnel only</li>
+                            <li>Safe storage of student and parent records</li>
+                            <li>Responsible use of educational data</li>
+                            <li>Protection of online communication channels</li>
+                        </ul>
+                        <p>Information is used only for educational and operational purposes and never shared without lawful justification.</p>
+                    </div>
+                </div>
+
+                <!-- 4. COMPLAINTS -->
+                <div class="accordion-item" id="item4">
+                    <div class="accordion-header" onclick="toggleAccordion(4)">
+                        <span><i class="fas fa-comment-dots" style="margin-right:16px;"></i>4. Complaints Policy</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content" id="content4">
+                        <p>We welcome feedback and take concerns seriously as part of our continuous improvement.</p>
+                        <p>Our complaints procedure ensures:</p>
+                        <ul>
+                            <li>Concerns are acknowledged promptly</li>
+                            <li>Matters are reviewed fairly and respectfully</li>
+                            <li>Investigations are conducted objectively</li>
+                            <li>Appropriate action is taken when necessary</li>
+                            <li>Outcomes are communicated clearly</li>
+                        </ul>
+                        <p>We aim to resolve issues quickly and maintain positive working relationships with families and staff.</p>
+                    </div>
+                </div>
+
+                <!-- 5. CODE OF CONDUCT -->
+                <div class="accordion-item" id="item5">
+                    <div class="accordion-header" onclick="toggleAccordion(5)">
+                        <span><i class="fas fa-users" style="margin-right:16px;"></i>5. Code of Conduct</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content" id="content5">
+                        <p>All staff and tutors must uphold professional standards when representing Nurturebox Edu.</p>
+                        <p>Expected professional behaviour includes:</p>
+                        <ul>
+                            <li>Respectful communication with students and parents</li>
+                            <li>Maintaining appropriate professional boundaries</li>
+                            <li>Punctuality and preparedness for sessions</li>
+                            <li>Academic honesty and fairness</li>
+                            <li>Cultural sensitivity and inclusiveness</li>
+                            <li>Avoidance of conflicts of interest</li>
+                        </ul>
+                        <p>Learners are also encouraged to demonstrate respectful participation and responsible behaviour during sessions.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- DOWNLOAD SECTION -->
+    <div class="download-section">
+        <div style="max-width:780px; margin:0 auto; position:relative; z-index:2;">
+            <h2 style="font-size:38px; margin-bottom:24px;">Full Policy Document</h2>
+            <p style="font-size:20px; opacity:0.95; margin-bottom:40px;">
+                Download the complete official version of all our policies in one document.
+            </p>
+            <a href="https://docs.google.com/document/d/1ZXIyErh2yofP8UOH2OX0y9jqU3dt-2Id/edit?usp=drivesdk&ouid=117989211558335462227&rtpof=true&sd=true" 
+               target="_blank" 
+               class="download-btn">
+                <i class="fas fa-download"></i>
+                Download Full Policy Document (PDF)
+            </a>
+        </div>
+    </div>
+
+<style>
+    
+        /* ==================== FOOTER ==================== */
+        .footer-top {
+            background: #111827;
+            color: white;
+            padding: 80px 40px 60px;
+        }
+        .footer-top-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-cta {
+            font-size: 28px;
+            line-height: 1.2;
+            max-width: 460px;
+        }
+        .footer-cta span { color: var(--gold); }
+        .footer-top-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-btn {
+            padding: 18px 42px;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: all 0.4s;
+        }
+        .footer-btn.primary { background: var(--royal-purple); color: white; }
+        .footer-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .footer-btn:hover { transform: translateY(-4px); }
+        .main-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 100px 40px 60px;
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+        @media (min-width: 768px) {
+            .footer-container { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 24px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .footer-col a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: white; }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            color: #111827;
+            transform: scale(1.1);
+        }
+        .footer-bottom {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+</style>
+    <!-- FOOTER -->
+    <footer>
+        
+        <div class="main-footer">
+            <div class="footer-container">
+                <div>
+                  <div class="footer-logo">
+  <a href="/" class="footer-logo-link" aria-label="Nurture Box Edu home">
+    <img
+      src="images/logo.png"
+      srcset="images/logo.png 2x"
+      alt="Nurture Box Edu"
+      class="footer-logo-img"
+    />
+  </a>
+</div>
+<style>
+  .footer-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 0; /* no gap since there is only the image */
+}
+/* keep the link as an inline-flex for alignment & hit-area */
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-logo-img {
+  display: block;
+  height: clamp(120px, 27vw, 140px); /* much bigger */
+  width: auto;
+  max-width: 520px; /* prevents it stretching too wide */
+  object-fit: contain;
+  flex-shrink: 0;
+}
+/* small-screen tweak */
+@media (max-width: 420px) {
+  .footer-logo-img { height: clamp(32px, 8vw, 56px); max-width: 220px; }
+}
+
+/* =========================
+   RESPONSIVE: PHONES & iPADS
+   Place at end of stylesheet
+   ========================= */
+
+/* -------------------------
+   PHONE: Extra-small phones
+   <= 360px wide (very small screens)
+   ------------------------- */
+@media (max-width: 360px) {
+  /* NAV */
+  nav { height: 64px; }
+  .nav-container { padding: 0 12px; }
+  .logo-wordmark { height: clamp(28px, 14vw, 56px); max-width: 220px; }
+
+  /* Desktop menu hidden; hamburger visible */
+  .nav-menu { display: none !important; }
+  .hamburger { display: flex !important; }
+
+  /* nav utilities spacing */
+  .nav-utilities { gap: 8px; }
+
+  /* HERO */
+  .policy-hero { padding: 36px 0 28px; min-height: auto; }
+  .policy-hero-container { grid-template-columns: 1fr; gap: 18px; padding: 0 14px; }
+  .hero-text h1 { font-size: 20px !important; line-height: 1.1; margin-bottom: 10px; }
+  .hero-text p { font-size: 14px; max-width: 100%; margin-bottom: 8px; }
+  .cta { padding: 10px 14px; font-size: 15px; border-radius: 9999px; }
+
+  /* burbles: hide to reduce clutter on very small screens */
+  .hero-burbles { display: none !important; }
+
+  /* Hero image */
+  .hero-image { height: 180px; border-radius: 12px; box-shadow: 0 18px 36px rgba(91,33,182,0.14); }
+  .hero-image img { object-position: center top; }
+
+  /* ACCORDION */
+  .policy-accordion { padding: 0 8px; }
+  .accordion-item { border-radius: 14px; margin-bottom: 12px; }
+  .accordion-header { padding: 18px 18px; font-size: 18px; }
+  .accordion-header i { font-size: 20px; }
+  .accordion-content { padding: 0 18px 18px; font-size: 15px; line-height: 1.6; }
+
+  /* DOWNLOAD SECTION */
+  .download-section { margin: 28px 12px; padding: 32px 20px; border-radius: 18px; }
+  .download-section h2 { font-size: 20px; }
+  .download-section p { font-size: 14px; margin-bottom: 18px; }
+  .download-btn { padding: 14px 22px; font-size: 15px; border-radius: 9999px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+  /* FOOTER */
+  .footer-top { padding: 36px 16px 24px; }
+  .footer-cta { font-size: 20px; max-width: 100%; }
+  .footer-top-buttons { gap: 8px; }
+  .footer-btn { padding: 12px 20px; font-size: 14px; }
+  .main-footer { padding: 40px 16px 40px; }
+  .footer-container { grid-template-columns: 1fr; gap: 28px; }
+  .footer-logo-img { height: clamp(32px, 10vw, 56px); }
+
+  /* MOBILE DRAWER */
+  .mobile-panel { width: 92%; max-width: 92%; padding: 14px; transform: translateX(0); }
+  .mobile-close { width: 40px; height: 40px; }
+  .mobile-link { padding: 10px 6px; font-size: 15px; }
+
+  /* accessibility / hit-target tweaks */
+  .nav-link, .nav-btn-link, .mobile-link, .cta, .download-btn {
+    min-height: 44px; padding-top: 10px; padding-bottom: 10px;
+  }
+
+  /* Disable all hover-only transformations for touch devices */
+  @supports (hover: none) {
+    .hero-image:hover img { transform: none !important; }
+    .download-btn:hover, .cta:hover { transform: none !important; }
+    .nav-link:hover::after { width: 0; } /* avoid hover underline animation */
+  }
+}
+
+/* -------------------------
+   PHONE: Small phones
+   <= 420px wide (most phones)
+   ------------------------- */
+@media (max-width: 420px) {
+  nav { height: 72px; }
+  .nav-container { padding: 0 14px; }
+
+  .logo-wordmark { height: clamp(36px, 12vw, 80px); max-width: 280px; }
+
+  .nav-menu { display: none; } /* ensure desktop menu hidden */
+  .hamburger { display: flex; }
+
+  .policy-hero { padding: 48px 0 40px; min-height: auto; }
+  .policy-hero-container { grid-template-columns: 1fr; gap: 24px; padding: 0 18px; }
+  .hero-text h1 { font-size: 26px; line-height: 1.06; margin-bottom: 12px; }
+  .hero-text p { font-size: 15px; max-width: 100%; color: #555; }
+
+  .burble { filter: blur(10px); opacity: 0.75; } /* tone down decorative elements */
+
+  .hero-image { height: 220px; border-radius: 14px; overflow: hidden; }
+  .hero-image img { transition: none; } /* remove heavy transforms on phones */
+
+  /* Accordion: comfortable spacing & font-size */
+  .accordion-header { padding: 18px 18px; font-size: 18px; }
+  .accordion-content { padding: 0 18px 18px; font-size: 15px; }
+
+  /* Download section: compress & scale */
+  .download-section { margin: 48px 16px; padding: 36px 20px; border-radius: 20px; }
+  .download-btn { padding: 16px 28px; font-size: 16px; }
+
+  /* Footer: stack columns */
+  .main-footer .footer-container { grid-template-columns: 1fr; gap: 28px; }
+  .footer-logo-img { height: clamp(40px, 12vw, 100px); }
+
+  /* Increase click targets */
+  .nav-utilities .cta { padding: 10px 14px; font-size: 15px; }
+}
+
+/* -------------------------
+   iPAD: portrait (tablet narrow)
+   orientation: portrait
+   width range: 421px — 768px
+   ------------------------- */
+@media (min-width: 421px) and (max-width: 768px) and (orientation: portrait) {
+  /* NAV */
+  nav { height: 76px; }
+  .nav-container { padding: 0 20px; }
+  .logo-wordmark { height: clamp(44px, 10vw, 120px); max-width: 360px; }
+
+  /* Show a simplified inline menu if you want, otherwise keep hamburger */
+  .nav-menu { display: none; } /* keep mobile pattern */
+  .hamburger { display: flex; }
+
+  /* HERO */
+  .policy-hero { padding: 64px 0 48px; min-height: 520px; }
+  .policy-hero-container { grid-template-columns: 1fr; gap: 36px; padding: 0 28px; }
+  .hero-text h1 { font-size: clamp(32px, 6.2vw, 44px); }
+  .hero-text p { font-size: 16px; max-width: 540px; }
+
+  .burble { filter: blur(18px); opacity: 0.9; }
+  .hero-image { height: 360px; border-radius: 18px; }
+
+  /* ACCORDION */
+  .accordion-item { border-radius: 18px; }
+  .accordion-header { padding: 24px 28px; font-size: 20px; }
+  .accordion-content { padding: 0 28px 28px; font-size: 16px; }
+
+  /* DOWNLOAD */
+  .download-section { margin: 56px 28px; padding: 50px 36px; border-radius: 28px; }
+  .download-section h2 { font-size: 28px; }
+  .download-section p { font-size: 16px; }
+  .download-btn { padding: 18px 40px; font-size: 18px; }
+
+  /* FOOTER */
+  .footer-top { padding: 56px 28px 40px; }
+  .main-footer { padding: 60px 28px 60px; }
+  .footer-container { grid-template-columns: 1fr; gap: 36px; }
+
+  /* Mobile drawer - widen slightly */
+  .mobile-panel { width: 78%; max-width: 78%; transform: translateX(0); }
+}
+
+/* -------------------------
+   iPAD: landscape (tablet wide)
+   orientation: landscape
+   width range: 769px — 1024px
+   ------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  /* NAV: show partial desktop menu if space allows - keep dropdown working */
+  nav { height: 84px; }
+  .nav-container { padding: 0 28px; }
+  .logo-wordmark { height: clamp(56px, 9vw, 160px); max-width: 420px; }
+
+  /* show desktop menu but reduce gap */
+  .nav-menu { display: flex; gap: 18px; font-size: 15px; }
+  .hamburger { display: none; }
+
+  /* HERO: two-column layout restored where room allows */
+  .policy-hero { padding: 88px 0 60px; min-height: 560px; }
+  .policy-hero-container { grid-template-columns: 1fr 1fr; gap: 40px; padding: 0 36px; }
+  .hero-text h1 { font-size: clamp(36px, 5.2vw, 52px); }
+  .hero-text p { font-size: 18px; }
+
+  /* burbles visible but slightly reduced sized */
+  .burble-1 { width: 560px; height: 360px; left: -8%; top: -6%; }
+  .burble-2 { width: 420px; height: 320px; right: 6%; top: 18%; }
+
+  .hero-image { height: 420px; border-radius: 22px; }
+
+  /* ACCORDION: comfortable desktop-like spacing */
+  .accordion-header { padding: 28px 32px; font-size: 22px; }
+  .accordion-content { padding: 0 32px 36px; font-size: 17px; }
+
+  /* DOWNLOAD */
+  .download-section { margin: 72px 36px; padding: 70px 56px; border-radius: 36px; }
+  .download-section h2 { font-size: 34px; }
+  .download-btn { padding: 20px 56px; font-size: 20px; }
+
+  /* FOOTER */
+  .footer-top { padding: 64px 36px 48px; }
+  .main-footer { padding: 80px 36px 80px; }
+  .footer-container { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 46px; }
+}
+/* =========================
+   RESPONSIVE MEDIA QUERIES
+   — Phone (≤ 480px) and iPad/tablet (481px–1024px)
+   Applies to all page sections EXCEPT footer (no footer selectors are modified)
+   Drop this at the end of your stylesheet
+   ========================= */
+
+/* -------------------------
+   PHONES — extra-small & typical phones
+   Max width: 480px
+   ------------------------- */
+@media (max-width: 480px) {
+  /* NAVBAR / HEADER */
+  nav { height: 64px; }
+  nav.scrolled { height: 56px; }
+  .nav-container { padding: 0 12px; }
+  .logo-wordmark { height: clamp(28px, 12vw, 56px); max-width: 220px; }
+  .nav-menu { display: none !important; } /* use mobile drawer */
+  .hamburger { display: flex !important; }
+
+  /* Global section spacing (except footer) */
+  section:not(footer), .download-section, .policy-hero { padding-left: 12px; padding-right: 12px; }
+
+  /* HERO */
+  .policy-hero { padding: 36px 0 28px; min-height: auto; }
+  .policy-hero-container { grid-template-columns: 1fr; gap: 14px; padding: 0 12px; }
+  .hero-text h1 { font-size: clamp(20px, 8.5vw, 26px); line-height: 1.08; margin-bottom: 8px; }
+  .hero-text p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+  .hero-image { height: 180px; border-radius: 12px; box-shadow: 0 14px 30px rgba(91,33,182,0.12); }
+  .hero-image img { object-position: center top; }
+
+  /* hide decorative burbles for clarity & perf on small phones */
+  .hero-burbles, .burble { display: none !important; }
+
+  /* ACCORDION */
+  .policy-accordion { padding: 0 6px; }
+  .accordion-item { border-radius: 12px; margin-bottom: 12px; box-shadow: 0 10px 24px rgba(16,24,40,0.04); }
+  .accordion-header { padding: 16px 16px; font-size: 17px; gap: 8px; }
+  .accordion-header i { font-size: 20px; }
+  .accordion-content { padding: 0 16px 16px; font-size: 15px; line-height: 1.6; }
+
+  /* DOWNLOAD SECTION */
+  .download-section { margin: 20px 12px; padding: 28px 16px; border-radius: 14px; }
+  .download-section h2 { font-size: 20px; margin-bottom: 12px; }
+  .download-section p { font-size: 14px; margin-bottom: 18px; }
+  .download-btn { padding: 12px 20px; font-size: 15px; border-radius: 9999px; box-shadow: 0 10px 30px rgba(0,0,0,0.10); display:inline-flex; align-items:center; justify-content:center; width:100%; }
+
+  /* COMMITMENT */
+  .commitment { padding: 36px 12px; border-radius: 12px; }
+
+  /* EXPOSE anchor offset so sticky nav doesn't hide headings */
+  .policy-hero, .section-container, .policy-accordion .accordion-item { scroll-margin-top: 84px; }
+
+  /* mobile drawer tweaks */
+  .mobile-panel { width: 94%; max-width: 94%; padding: 14px; }
+  .mobile-link { padding: 10px 6px; font-size: 15px; }
+
+  /* reduce heavy hover/transform effects for touch devices */
+  .hero-image:hover img, .download-btn:hover { transform: none !important; }
+}
+
+/* -------------------------
+   TABLETS / iPad — narrow tablet & large phones
+   Width range: 481px — 768px (commonly iPad portrait & similar)
+   ------------------------- */
+@media (min-width: 481px) and (max-width: 768px) {
+  /* NAV */
+  nav { height: 76px; }
+  .nav-container { padding: 0 20px; }
+  .logo-wordmark { height: clamp(44px, 10vw, 120px); max-width: 360px; }
+  .nav-menu { display: none; } /* keep hamburger for touch-first UX */
+  .hamburger { display: flex; }
+
+  /* HERO */
+  .policy-hero { padding: 64px 0 48px; min-height: 520px; }
+  .policy-hero-container { grid-template-columns: 1fr; gap: 28px; padding: 0 20px; }
+  .hero-text h1 { font-size: clamp(32px, 6.2vw, 44px); }
+  .hero-text p { font-size: 16px; max-width: 580px; }
+
+  /* burbles are okay on tablets but reduced */
+  .burble { filter: blur(18px); opacity: 0.9; }
+  .burble-1 { width: 520px; height: 360px; left: -8%; top: -6%; }
+  .burble-2 { width: 380px; height: 300px; right: 6%; top: 18%; }
+
+  .hero-image { height: 360px; border-radius: 16px; }
+  .hero-image img { object-position: center center; }
+
+  /* ACCORDION */
+  .policy-accordion { max-width: 940px; margin: 0 auto; }
+  .accordion-item { border-radius: 18px; margin-bottom: 16px; }
+  .accordion-header { padding: 22px 24px; font-size: 19px; }
+  .accordion-content { padding: 0 24px 24px; font-size: 16px; line-height: 1.7; }
+
+  /* DOWNLOAD */
+  .download-section { margin: 40px 20px; padding: 46px 28px; border-radius: 24px; }
+  .download-section h2 { font-size: 28px; }
+  .download-btn { padding: 16px 36px; font-size: 17px; }
+
+  /* COMMITMENT */
+  .commitment { padding: 60px 24px; }
+
+  /* anchor offset to account for sticky nav */
+  .policy-hero, .section-container, .policy-accordion .accordion-item { scroll-margin-top: 92px; }
+}
+
+/* -------------------------
+   TABLETS / iPad — landscape & larger tablets
+   Width range: 769px — 1024px (iPad landscape / medium tablets)
+   ------------------------- */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* NAV: show desktop menu where space allows but keep touch spacing */
+  nav { height: 84px; }
+  .nav-container { padding: 0 28px; }
+  .logo-wordmark { height: clamp(56px, 9vw, 160px); max-width: 420px; }
+  .nav-menu { display:flex; gap:18px; }
+  .hamburger { display: none; }
+
+  /* HERO: restore two-column layout */
+  .policy-hero { padding: 88px 0 60px; min-height: 560px; }
+  .policy-hero-container { grid-template-columns: 1fr 1fr; gap: 40px; padding: 0 32px; }
+  .hero-text h1 { font-size: clamp(36px, 5.2vw, 52px); }
+  .hero-text p { font-size: 18px; }
+
+  /* burbles visible with moderate sizes */
+  .burble-1 { width: 560px; height: 360px; left: -8%; top: -6%; }
+  .burble-2 { width: 420px; height: 320px; right: 6%; top: 18%; }
+
+  .hero-image { height: 420px; border-radius: 20px; }
+  .hero-image img { transition: transform 400ms ease; }
+  .hero-image:hover img { transform: scale(1.03); } /* gentle hover on larger tablets */
+
+  /* ACCORDION: more desktop-like spacing */
+  .policy-accordion { max-width: 1100px; margin: 0 auto; }
+  .accordion-item { border-radius: 20px; }
+  .accordion-header { padding: 26px 30px; font-size: 21px; }
+  .accordion-content { padding: 0 30px 32px; font-size: 17px; line-height: 1.75; }
+
+  /* DOWNLOAD */
+  .download-section { margin: 64px 36px; padding: 60px 48px; border-radius: 32px; }
+  .download-section h2 { font-size: 34px; }
+  .download-btn { padding: 18px 48px; font-size: 19px; }
+
+  /* anchor offset for sticky nav */
+  .policy-hero, .section-container, .policy-accordion .accordion-item { scroll-margin-top: 96px; }
+}
+
+/* -------------------------
+   Accessibility & touch-device safe tweaks
+   (applies to all sizes but useful after media queries)
+   ------------------------- */
+@media (pointer: coarse) {
+  /* Disable hover-only animations on touch devices */
+  .hero-image:hover img, .download-btn:hover, .accordion-header:hover i { transform: none !important; }
+  .nav-link:hover::after { width: 0; } /* avoid hover underline animation on touch */
+}
+@media (max-width: 360px) {
+  /* Heading */
+  .section-title {
+    font-size: 20px !important;
+    line-height: 1.12 !important;
+    font-weight: 700;
+    text-align: center;
+    margin: 8px 12px 12px;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+
+  /* Lead paragraph under the heading */
+  .section-container > p,
+  .section-container p.lead {
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0 12px 16px;
+    text-align: center;
+  }
+
+
+}
+
+/* ------------------------------
+   PHONE — common phones (<= 420px)
+   ------------------------------ */
+@media (max-width: 420px) {
+  .section-title {
+    font-size: clamp(22px, 6.8vw, 28px);
+    line-height: 1.10;
+    text-align: center;
+    margin: 10px 16px 14px;
+    padding: 0;
+    font-weight: 700;
+  }
+
+  .section-container > p,
+  .section-container p.lead {
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 16px 18px;
+    text-align: center;
+    color: #4b5563;
+  }
+
+ 
+}
+
+/* ------------------------------
+   iPad (portrait) — 421px to 768px
+   ------------------------------ */
+@media (min-width: 421px) and (max-width: 768px) and (orientation: portrait) {
+  .section-title {
+    font-size: clamp(28px, 6.2vw, 42px);
+    line-height: 1.06;
+    text-align: left;
+    margin: 6px 18px 14px;
+    font-weight: 700;
+    max-width: 900px;
+  }
+
+  .section-container > p,
+  .section-container p.lead {
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0 18px 20px;
+    max-width: 760px;
+    color: #4b5563;
+    text-align: left;
+  }
+
+}
+
+/* ------------------------------
+   iPad (landscape) — 769px to 1024px
+   ------------------------------ */
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .section-title {
+    font-size: clamp(34px, 5.8vw, 52px);
+    line-height: 1.04;
+    text-align: left;
+    margin: 8px 22px 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: 1100px;
+  }
+
+  .section-container > p,
+  .section-container p.lead {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 22px 22px;
+    max-width: 880px;
+    text-align: left;
+  }
+
+}
+
+
+
+/* End of responsive rules for phone & iPad (no footer overrides) */
+</style>
+                    <p style="max-width:280px; color:#94a3b8;">Personalised 1-on-1 Online Tutoring — Built Around Your Child. Serving families across the UK, the US, Canada, Australia and Asia.</p>
+                         
+                    <div class="footer-social">
+                 <!-- Font Awesome (CDN) - include once in your <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Social links -->
+<div class="social-links" style="display:flex; gap:10px; align-items:center;">
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/profile.php?id=61561152778186"
+     target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="text-decoration:none;">
+    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+  </a>
+
+  <!-- TikTok -->
+  <a href="https://www.tiktok.com/@nurturebox_edu?_r=1&_t=ZS-94bgpN7flgO"
+     target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="text-decoration:none;">
+    <i class="fab fa-tiktok" aria-hidden="true"></i>
+  </a>
+
+  <!-- LinkedIn (kept your two examples, added rel & aria) -->
+  <a href="https://www.linkedin.com/in/deborah-lawanson-0a51461a5" target="_blank"
+     rel="noopener noreferrer" aria-label="LinkedIn - Deborah Lawanson" style="text-decoration:none;">
+    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+  </a>
+
+</div>
+<style>
+  .social-links a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #8a2be2 !important; /* purple */
+}
+</style>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Courses</h4>
+                  
+                 <a href="courses.html#maths" >Mathematics</a>
+            <a href="courses.html#english" >English</a>
+            <a href="courses.html#science">Science</a>
+            <a href="courses.html#history">History</a>
+            <a href="courses.html#social" >Social Studies</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="work.html">How It Works</a>
+                    <a href="about.html">About Us</a>
+                    <a href="about.html#team">Our Team</a>
+                    <a href="blog.html">Blog &amp; Resources</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="tel:+447827183275">+44 7827 183275 (UK)</a>
+                    <a href="tel:+2349077755476">+234 907 775 5476 (Nigeria)</a>
+                    <a href="#">admin@nurtureboxedu.com</a>
+               
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Company Registration: <strong style="color:var(--gold);">15826301</strong> •
+            © 2025 NurtureBox Edu Ltd. All Rights Reserved
+        </div>
+    </footer>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Accordion functionality
+        function toggleAccordion(n) {
+            const item = document.getElementById('item' + n);
+            const content = document.getElementById('content' + n);
+            
+            // Close all others
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                if (el !== item) {
+                    el.classList.remove('active');
+                    el.querySelector('.accordion-content').style.display = 'none';
+                }
+            });
+            
+            // Toggle current
+            if (item.classList.contains('active')) {
+                item.classList.remove('active');
+                content.style.display = 'none';
+            } else {
+                item.classList.add('active');
+                content.style.display = 'block';
+            }
+        }
+
+        // Open first accordion by default
+        window.onload = () => {
+            document.getElementById('item1').classList.add('active');
+            document.getElementById('content1').style.display = 'block';
+        };
+
+        console.log('%c✅ POLICIES & SAFEGUARDING PAGE LOADED — Premium, trustworthy design with your exact text and full download button. I put everything into this one for you ❤️', 'color:#D4AF37; font-weight:700; font-size:16px;');
+    </script>
+     <style>
+      /* == Footer logo overrides (phones + iPad/tablet only) ==
+   Paste this at the END of your stylesheet so it overrides previous rules. */
+
+/* Phones — up to 480px */
+@media screen and (max-width: 480px) {
+  .footer-logo-img {
+    /* bigger on phones than your current small-screen tweak */
+    height: clamp(186px, 14vw, 110px) !important;
+    max-width: 360px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+/* iPad / tablet — 481px to 1024px */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .footer-logo-img {
+    /* noticeably larger for tablets */
+    height: clamp(140px, 22vw, 220px) !important;
+    max-width: 720px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 20px !important;
+  }
+}
+    </style>
+</body>
+</html>

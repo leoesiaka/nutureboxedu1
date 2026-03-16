@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses • Nurture Box Edu • Personalised 1-on-1 Online Tutoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;700&display=swap');
+        
+        :root {
+            --royal-purple: #5B21B6;
+            --gold: #D4AF37;
+            --burnt-orange: #EA580C;
+            --light-bg: #F8F4FF;
+            --glass: rgba(255,255,255,0.92);
+            --shadow: 0 25px 50px -12px rgb(91 33 182 / 0.18);
+            --transition: all 0.6s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            line-height: 1.75;
+            color: #111827;
+            background: #fff;
+        }
+        .heading-font { font-family: 'DM Serif Display', serif; font-weight: 700; }
+
+        /* ==================== NAVBAR (EXACT MATCH + FIXED DROPDOWN SCROLL) ==================== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15,23,42,0.04);
+            transition: all 300ms cubic-bezier(.2,.9,.2,1);
+            height: 92px;
+            display:flex;
+            align-items:center;
+        }
+        nav.scrolled {
+            height: 68px;
+            box-shadow: 0 14px 40px rgba(2,6,23,0.08);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+            width:100%;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+        }
+        .logo-wordmark {
+            height: clamp(36px, 15vw, 80px);
+            width: auto;
+            max-width: 320px;
+        }
+        .nav-menu {
+            display:flex;
+            gap:26px;
+            font-weight:600;
+            font-size:15px;
+            align-items:center;
+        }
+        .nav-link {
+            color:#0f172a;
+            text-decoration:none;
+            padding:8px 6px;
+            border-radius:8px;
+            transition: all 180ms ease;
+        }
+        .nav-link:hover { color: var(--royal-purple); }
+        .dropdown {
+            position: relative;
+        }
+        .dropdown > button {
+            background:transparent;
+            border:0;
+            padding:8px 10px;
+            cursor:pointer;
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            font-weight:600;
+            color:#0f172a;
+            border-radius:8px;
+        }
+        .dropdown-panel {
+            position:absolute;
+            top:calc(100% + 12px);
+            left:0;
+            min-width: 360px;
+            background:white;
+            border-radius:18px;
+            padding:18px;
+            box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+            opacity:0;
+            visibility:hidden;
+            transform: translateY(8px) scale(.98);
+            transition: all 210ms cubic-bezier(.2,.9,.2,1);
+            z-index:999;
+        }
+        .dropdown:hover .dropdown-panel {
+            opacity:1;
+            visibility:visible;
+            transform: translateY(0) scale(1);
+        }
+        .dropdown-grid {
+            display:grid;
+            grid-template-columns: 1fr 1fr;
+            gap:12px 18px;
+        }
+        .dropdown-grid a {
+            display:block;
+            padding:8px 6px;
+            color:#334155;
+            text-decoration:none;
+            border-radius:8px;
+            transition: all 160ms ease;
+            font-weight:500;
+            font-size:14.5px;
+        }
+        .dropdown-grid a:hover {
+            color: var(--burnt-orange);
+            padding-left:10px;
+        }
+        .cta {
+            background:var(--royal-purple);
+            color:white;
+            padding:10px 16px;
+            border-radius:12px;
+            text-decoration:none;
+            font-weight:700;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+        }
+
+        /* ==================== HERO – EXACT BURBLE STYLE YOU LOVE ==================== */
+        .courses-hero {
+            background: linear-gradient(180deg, #f1eefd 0%, #f8f4ff 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 680px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-burbles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .burble {
+            position: absolute;
+            border-radius: 48% 52% 40% 60%;
+            filter: blur(28px);
+            mix-blend-mode: screen;
+            opacity: 0.95;
+            animation: floatSlow 22s ease-in-out infinite;
+        }
+        .burble-1 { width: 820px; height: 520px; left: -15%; top: -10%; background: radial-gradient(circle at 30% 40%, rgba(91,33,182,0.95), rgba(234,88,12,0.25)); }
+        .burble-2 { width: 460px; height: 380px; right: 8%; top: 22%; background: radial-gradient(circle at 70% 30%, rgba(212,175,37,0.88), rgba(91,33,182,0.18)); animation-delay: 4s; }
+        .burble-3 { width: 180px; height: 180px; right: 18%; bottom: 28%; background: radial-gradient(circle, rgba(234,88,12,0.92), transparent); animation-delay: 8s; }
+        @keyframes floatSlow { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-28px) rotate(6deg); } }
+        
+        .courses-hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+        .hero-text h1 {
+            font-size: 64px;
+            line-height: 1.05;
+            color: #1f2937;
+            margin-bottom: 28px;
+        }
+        .hero-text p {
+            font-size: 24px;
+            color: #4b5563;
+            max-width: 520px;
+        }
+        .hero-image {
+            position: relative;
+            height: 620px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 40px 90px -20px rgba(91,33,182,0.35);
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        .hero-image:hover img { transform: scale(1.08); }
+
+        /* ==================== COURSES SECTIONS – PREMIUM FULL-WIDTH CARDS ==================== */
+        .course-section {
+            padding: 140px 0;
+            scroll-margin-top: 100px;
+        }
+        .course-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .course-text h2 {
+            font-size: 48px;
+            color: var(--royal-purple);
+            margin-bottom: 24px;
+        }
+        .course-text p {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #374151;
+        }
+        .course-image {
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        .course-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .grade-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #111827;
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 32px;
+        }
+
+        /* EXAM PREP SECTION – NOW WITH INDIVIDUAL SCROLL IDs + START BUTTONS */
+        .exam-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+        .exam-card {
+            background: white;
+            border-radius: 28px;
+            padding: 48px 36px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        .exam-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 40px 90px rgba(91,33,182,0.22);
+        }
+        .exam-icon {
+            font-size: 52px;
+            margin-bottom: 24px;
+        }
+        .exam-card .cta {
+            margin-top: 24px;
+            display: inline-flex;
+        }
+
+        /* ==================== SAFEGUARDING BANNER ==================== */
+        .safeguarding-banner {
+            margin: 80px 40px;
+            background: linear-gradient(135deg, var(--royal-purple), #7c3aed);
+            color: white;
+            border-radius: 48px;
+            padding: 110px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .safeguarding-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 70%);
+        }
+
+        /* FOOTER */
+        .footer-top { background: #111827; color: white; padding: 80px 40px 60px; }
+        .main-footer { background: #0f172a; color: #cbd5e1; padding: 100px 40px 60px; }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+        .footer-bottom {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 991px) {
+            .course-grid, .exam-grid { grid-template-columns: 1fr; }
+        }
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--royal-purple);
+}/* Default (Desktop) */
+.logo-wordmark {
+  height: clamp(60px, 15vw, 190px) !important;
+  width: auto !important;
+  max-width: 520px !important;
+  display: block !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  .logo-wordmark {
+    height: clamp(140px, 30vw, 200px) !important;
+    max-width: 420px !important;
+    width: auto !important;
+  }
+}
+
+/* iPad / Tablets */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .logo-wordmark {
+    height: clamp(160px, 26vw, 220px) !important;
+    max-width: 500px !important;
+    width: auto !important;
+  }
+}
+@media (max-width: 420px) {
+  .nav-container { padding: 0 14px; }
+  .logo-wordmark { height: clamp(36px, 12vw, 80px); max-width: 280px; }
+}
+.nav-menu {
+  display:flex;
+  gap:26px;
+  align-items:center;
+  font-weight:600;
+  font-size:15px;
+}
+.nav-link, .nav-btn-link {
+  color:#0f172a;
+  text-decoration:none;
+  padding:8px 6px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition: all 180ms ease;
+}
+.nav-link:focus, .nav-link:hover, .nav-btn-link:focus, .nav-btn-link:hover {
+  color: var(--royal-purple);
+  outline: none;
+  transform: translateY(-1px);
+}
+/* Dropdown (accessible) */
+.dropdown {
+  position:relative;
+}
+.dropdown > button {
+  background:transparent;
+  border:0;
+  padding:8px 10px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:600;
+  color:#0f172a;
+  border-radius:8px;
+}
+.dropdown > button:focus {
+  box-shadow: 0 0 0 4px rgba(91,33,182,0.08);
+}
+.dropdown-panel {
+  position:absolute;
+  top:calc(100% + 12px);
+  left:0;
+  min-width: 360px;
+  background:white;
+  border-radius:18px;
+  padding:18px;
+  box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+  transform-origin: top left;
+  opacity:0;
+  visibility:hidden;
+  transform: translateY(8px) scale(.98);
+  transition: all 210ms cubic-bezier(.2,.9,.2,1);
+  z-index:999;
+}
+.dropdown[data-open="true"] .dropdown-panel {
+  opacity:1;
+  visibility:visible;
+  transform: translateY(0) scale(1);
+}
+.dropdown-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:12px 18px;
+  align-items:start;
+}
+.dropdown-grid a {
+  display:block;
+  padding:8px 6px;
+  color:#334155;
+  text-decoration:none;
+  border-radius:8px;
+  transition: all 160ms ease;
+  font-weight:500;
+  font-size:14.5px;
+}
+.dropdown-grid a:hover, .dropdown-grid a:focus {
+  color: var(--burnt-orange);
+  padding-left:10px;
+}
+/* Right-side nav buttons */
+.nav-utilities {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.cta {
+  background:var(--royal-purple);
+  color:white;
+  padding:10px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:700;
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+}
+.cta.secondary {
+  background:transparent;
+  color:var(--royal-purple);
+  border:2px solid rgba(91,33,182,0.12);
+  padding:8px 14px;
+  font-weight:700;
+}
+.phone {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--royal-purple);
+  font-weight:700;
+  font-size:14px;
+  text-decoration:none;
+}
+/* Hamburger (mobile) */
+.hamburger {
+  display:none;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:18px;
+  color:var(--royal-purple);
+  background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03));
+  border:1px solid rgba(91,33,182,0.06);
+}
+/* Mobile: off-canvas */
+.mobile-drawer {
+  position:fixed;
+  inset:0;
+  display:none;
+  z-index:20000;
+}
+.mobile-backdrop {
+  position:absolute; inset:0; background:rgba(2,6,23,0.4); opacity:0; transition:opacity 180ms ease;
+}
+.mobile-panel {
+  position:absolute;
+  right:0;
+  top:0;
+  height:100%;
+  width:340px;
+  max-width:92%;
+  background:white;
+  box-shadow: -20px 0 50px rgba(2,6,23,0.18);
+  transform: translateX(18%);
+  transition: transform 240ms cubic-bezier(.2,.9,.2,1);
+  padding:24px;
+  overflow:auto;
+}
+.mobile-drawer[data-open="true"] { display:block; }
+.mobile-drawer[data-open="true"] .mobile-backdrop { opacity:1; }
+.mobile-drawer[data-open="true"] .mobile-panel { transform: translateX(0); }
+.mobile-close {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+  background:#f3f4f6;
+  cursor:pointer;
+}
+.mobile-section { margin-top:18px; }
+.mobile-link {
+  display:block;
+  padding:12px 6px;
+  color:#0f172a;
+  text-decoration:none;
+  font-weight:600;
+  border-radius:8px;
+}
+.mobile-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  cursor:pointer;
+  gap:8px;
+  padding:10px 6px;
+  border-radius:8px;
+}
+.mobile-sublist { display:none; padding-left:14px; margin-top:6px; }
+.mobile-sublist a { display:block; padding:8px 0; color:#334155; text-decoration:none; font-weight:500; }
+/* small responsiveness */
+@media (max-width: 991px) {
+  .nav-menu { display:none; }
+  .hamburger { display:flex; }
+}
+        
+.nav-link {
+  color: #111827;
+  text-decoration: none;
+  position: relative;
+  padding: 8px 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--royal-purple), var(--burnt-orange));
+  transition: width 0.4s ease;
+}
+.nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body>
+<nav id="navbar" aria-label="Primary">
+  <div class="nav-container">
+    <a href="#" class="logo" aria-label="Nurture Box Edu home">
+      <img src="images/logo.png" alt="Nurture Box Edu" class="logo-wordmark" />
+    </a>
+
+    <div class="nav-menu" role="menubar" aria-label="Main menu">
+      <a href="index.html" class="nav-link" role="menuitem" tabindex="0">Home</a>
+      <a href="about.html" class="nav-link" role="menuitem" tabindex="0">About Us</a>
+
+      <div class="dropdown" data-open="false">
+        <button aria-haspopup="true" aria-expanded="false" class="focus-ring" id="subjects-toggle">
+          Courses <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:12px;"></i>
+        </button>
+        <div class="dropdown-panel" role="menu" aria-labelledby="subjects-toggle">
+          <div class="dropdown-grid" role="group" aria-label="Subjects list">
+            <a href="#maths" role="menuitem" tabindex="0">Mathematics</a>
+            <a href="#english" role="menuitem" tabindex="0">English</a>
+            <a href="#ela" role="menuitem" tabindex="0">ELA</a>
+            <a href="#science" role="menuitem" tabindex="0">Science</a>
+            <a href="#history" role="menuitem" tabindex="0">History</a>
+            <a href="#social" role="menuitem" tabindex="0">Social Studies</a>
+            <a href="#elevenplus" role="menuitem" tabindex="0">11+ Exam</a>
+            <a href="#ks2" role="menuitem" tabindex="0">KS2 SATs</a>
+            <a href="#gcse" role="menuitem" tabindex="0">GCSE</a>
+            <a href="#alevel" role="menuitem" tabindex="0">A Level</a>
+            <a href="#sat" role="menuitem" tabindex="0">SAT</a>
+            <a href="#gmas" role="menuitem" tabindex="0">GMAS</a>
+            <a href="#kangaroo" role="menuitem" tabindex="0">Math Kangaroo</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="work.html" class="nav-link" role="menuitem" tabindex="0">How It Works</a>
+      <a href="policies.html" class="nav-link" role="menuitem" tabindex="0">Policies</a>
+      <a href="blog.html" class="nav-link" role="menuitem" tabindex="0">Blog</a>
+    </div>
+
+    <div class="nav-utilities">
+      <a href="https://wa.me/2349077755476" class="cta" aria-label="Book a Free Trial"><i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial</a>
+    </div>
+
+    <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE / TABLET OFF-CANVAS DRAWER -->
+<div id="mobile-drawer" class="mobile-drawer" data-open="false" aria-hidden="true">
+  <div class="mobile-backdrop" id="mobile-backdrop" tabindex="-1"></div>
+
+  <aside class="mobile-panel" role="dialog" aria-modal="true" aria-label="Mobile menu">
+    <header class="mobile-panel-header">
+      <!-- ONLY logo image here as requested -->
+      <a href="#" class="mobile-logo-link" aria-label="Nurture Box Edu home">
+        <img src="images/logo.png" alt="Nurture Box Edu" class="mobile-logo" />
+      </a>
+      <button id="mobile-close" class="mobile-close" aria-label="Close menu"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </header>
+
+    <nav class="mobile-nav" role="menu" aria-label="Mobile main menu">
+      <!-- Top-level links: no icons, left aligned to the panel padding -->
+      <a class="mobile-link" href="index.html" role="menuitem" tabindex="0">Home</a>
+      <a class="mobile-link" href="about.html" role="menuitem" tabindex="0">About Us</a>
+
+      <!-- Courses accordion: icons only inside the dropdown items -->
+      <div class="mobile-accordion">
+        <button class="mobile-accordion-toggle" aria-expanded="false" aria-controls="m-subjects" id="m-subjects-toggle">
+          <span class="toggle-label">Courses</span>
+          <span class="chev" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+        </button>
+
+        <div id="m-subjects" class="mobile-sublist" role="group" aria-labelledby="m-subjects-toggle" aria-hidden="true">
+          <!-- dropdown items: each with icon and background -->
+          <a class="mobile-sublink" href="#maths"><span class="sublink-icon"><i class="fas fa-calculator"></i></span> Mathematics</a>
+          <a class="mobile-sublink" href="#english"><span class="sublink-icon"><i class="fas fa-book-open"></i></span> English</a>
+          <a class="mobile-sublink" href="#ela"><span class="sublink-icon"><i class="fas fa-pen-nib"></i></span> ELA</a>
+          <a class="mobile-sublink" href="#science"><span class="sublink-icon"><i class="fas fa-flask"></i></span> Science</a>
+          <a class="mobile-sublink" href="#history"><span class="sublink-icon"><i class="fas fa-landmark"></i></span> History</a>
+          <a class="mobile-sublink" href="#social"><span class="sublink-icon"><i class="fas fa-users"></i></span> Social Studies</a>
+          <a class="mobile-sublink" href="#elevenplus"><span class="sublink-icon"><i class="fas fa-graduation-cap"></i></span> 11+ Exam</a>
+          <a class="mobile-sublink" href="#ks2"><span class="sublink-icon"><i class="fas fa-clipboard-list"></i></span> KS2 SATs</a>
+          <a class="mobile-sublink" href="#gcse"><span class="sublink-icon"><i class="fas fa-award"></i></span> GCSE</a>
+          <a class="mobile-sublink" href="#alevel"><span class="sublink-icon"><i class="fas fa-university"></i></span> A Level</a>
+          <a class="mobile-sublink" href="#sat"><span class="sublink-icon"><i class="fas fa-file-signature"></i></span> SAT</a>
+          <a class="mobile-sublink" href="#gmas"><span class="sublink-icon"><i class="fas fa-chalkboard-teacher"></i></span> GMAS</a>
+          <a class="mobile-sublink" href="#kangaroo"><span class="sublink-icon"><i class="fas fa-paw"></i></span> Math Kangaroo</a>
+        </div>
+      </div>
+
+      <a class="mobile-link" href="work.html" role="menuitem" tabindex="0">How It Works</a>
+      <a class="mobile-link" href="policies.html" role="menuitem" tabindex="0">Policies</a>
+      <a class="mobile-link" href="blog.html" role="menuitem" tabindex="0">Blog</a>
+
+      <!-- Book a Free Trial placed directly under all links, full-width and left-aligned -->
+      <div class="mobile-cta-wrap">
+        <a href="https://wa.me/2349077755476" class="mobile-cta" aria-label="Book a Free Trial (mobile)"><i class="fab fa-whatsapp" aria-hidden="true"></i> Book a Free Trial</a>
+      </div>
+    </nav>
+
+    <!-- footer removed phones block as requested -->
+  </aside>
+</div>
+
+<style>
+:root{
+  --royal-purple: #5b21b6;
+  --burnt-orange: #ff7a18;
+  --muted: #6b7280;
+  --panel-bg: #ffffff;
+}
+
+/* top-level nav container */
+.nav-container{ max-width:1200px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.logo-wordmark{ height:56px; width:auto; object-fit:contain; transition:height .18s ease; }
+
+.hamburger{ display:none; width:44px; height:44px; border-radius:10px; align-items:center; justify-content:center; cursor:pointer; background:linear-gradient(180deg, rgba(91,33,182,0.06), rgba(91,33,182,0.03)); border:1px solid rgba(91,33,182,0.06); color:var(--royal-purple); }
+
+/* MOBILE DRAWER STYLES */
+.mobile-drawer{ position:fixed; inset:0; display:none; z-index:99999; font-family:inherit; }
+.mobile-backdrop{ position:absolute; inset:0; background:rgba(2,6,23,0.42); opacity:0; transition:opacity .18s ease; }
+/* Default (Desktop) */
+.logo-wordmark {
+  height: clamp(60px, 15vw, 190px) !important;
+  width: auto !important;
+  max-width: 520px !important;
+  display: block !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+/* Phones */
+@media screen and (max-width: 480px) {
+  .logo-wordmark {
+    height: clamp(140px, 30vw, 200px) !important;
+    max-width: 420px !important;
+    width: auto !important;
+  }
+}
+
+/* iPad / Tablets */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .logo-wordmark {
+    height: clamp(160px, 26vw, 220px) !important;
+    max-width: 500px !important;
+    width: auto !important;
+  }
+}
+.mobile-panel{
+  position:fixed;
+  right:0;
+  top:0;
+  height:100vh;
+  width:380px;
+  max-width:92%;
+  background:var(--panel-bg);
+  box-shadow:-28px 8px 60px rgba(2,6,23,0.18);
+  transform:translateX(18%);
+  transition:transform .24s cubic-bezier(.2,.9,.2,1);
+  padding:22px 18px; /* left padding controls where links align */
+  overflow:auto;
+  border-top-left-radius:14px;
+  border-bottom-left-radius:14px;
+}
+
+/* show states */
+.mobile-drawer[data-open="true"]{ display:block; }
+.mobile-drawer[data-open="true"] .mobile-backdrop{ opacity:1; }
+.mobile-drawer[data-open="true"] .mobile-panel{ transform:translateX(0); }
+
+/* header */
+.mobile-panel-header{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:12px; border-bottom:1px solid #eef2f6; }
+.mobile-logo{ display:block; width:160px; height:auto; object-fit:contain; }
+
+/* close button */
+.mobile-close{ width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:#f3f4f6; border:0; cursor:pointer; }
+
+/* NAV LINKS - LEFT ALIGNED */
+.mobile-nav{ display:flex; flex-direction:column; gap:6px; margin-top:16px; padding:12px 0 8px 0; } /* no left padding so anchors start at panel's left padding */
+.mobile-link{
+  display:block;
+  text-decoration:none;
+  padding:12px 8px;   /* small horizontal padding but left edge aligned with panel */
+  border-radius:10px;
+  font-weight:700;
+  color:#0f172a;
+  background:transparent;
+  transition: all .14s ease;
+  text-align:left;
+  width:100%;
+}
+.mobile-link:hover, .mobile-link:focus{
+  transform:translateX(6px);
+  color:var(--royal-purple);
+  background:linear-gradient(90deg, rgba(91,33,182,0.04), rgba(255,122,24,0.02));
+  outline:none;
+}
+
+/* =========================
+   IMPROVED COURSES SUBLIST
+   Keeps perfect left-alignment and smooth open/close animation.
+   ========================= */
+.mobile-accordion { width:100%; }
+.mobile-accordion-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:12px;
+  background:transparent;
+  border:0;
+  padding:12px 8px;           /* match mobile-link padding for perfect alignment */
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  color:#0f172a;
+}
+.mobile-accordion-toggle .toggle-label{ flex:1; text-align:left; } /* keep label flush left */
+.mobile-accordion-toggle .chev{ transition: transform .18s ease; color:var(--muted);}
+
+/* animated collapse: default closed */
+.mobile-sublist{
+  display:block; /* always in flow — visibility controlled via max-height for animation */
+  margin-top:6px;
+  padding:0;
+  border-radius:8px;
+  background:transparent;
+  border-left:4px solid rgba(91,33,182,0.06); /* subtle visual connection to parent */
+  box-sizing:border-box;
+  max-height:0;
+  overflow:hidden;
+  transition: max-height .28s ease, padding .18s ease;
+}
+
+/* when opened, we set aria-hidden="false" and JS sets max-height to scrollHeight */
+.mobile-sublist[aria-hidden="false"]{
+  padding:8px 6px 10px 6px;
+}
+
+/* sublink: aligned to the same left gutter as top-level links */
+.mobile-sublink{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 8px 10px 18px; /* left padding keeps text aligned under main link label */
+  margin:0;
+  border-radius:8px;
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:600;
+  background:transparent;
+  transition: all .14s ease;
+  width:100%;
+}
+.mobile-sublink .sublink-icon{
+  width:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--royal-purple);
+  font-size:14px;
+  margin-left:0;
+}
+.mobile-sublink:hover, .mobile-sublink:focus{
+  transform:translateX(6px);
+  color:var(--burnt-orange);
+  background:rgba(91,33,182,0.02);
+}
+
+/* Book CTA directly under links (full width) */
+.mobile-cta-wrap{ margin-top:12px; padding-top:10px; border-top:1px solid #eef2f6; }
+.mobile-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+  background:linear-gradient(90deg,var(--royal-purple),var(--burnt-orange));
+  color:#fff;
+  padding:14px 16px;
+  font-weight:800;
+  border-radius:12px;
+  text-decoration:none;
+  width:100%;
+  box-shadow:0 8px 24px rgba(91,33,182,0.08);
+}
+
+/* responsive: show hamburger and enlarge logo at tablet/phone widths */
+@media (max-width:1024px){
+  .nav-menu{ display:none; }
+  .nav-utilities{ display:none; }
+  .hamburger{ display:flex; }
+  .logo-wordmark{ height:84px; max-width:420px; }   /* increased logo size on tablet */
+  .mobile-logo{ width:180px; }
+}
+@media (max-width:420px){
+  .logo-wordmark{ height:96px; max-width:360px; }
+  .mobile-panel{ width:94%; padding:18px 14px; }
+  .mobile-logo{ width:150px; }
+}
+</style>
+
+<script>
+/* Mobile drawer & Courses accordion (fragment) — improved behavior for the Courses sublist */
+const drawer = document.getElementById('mobile-drawer');
+const backdrop = document.getElementById('mobile-backdrop');
+const hamburger = document.getElementById('hamburger');
+const mobileClose = document.getElementById('mobile-close');
+const accordionToggle = document.getElementById('m-subjects-toggle');
+const mobileSublist = document.getElementById('m-subjects');
+const focusableSelector = '.mobile-panel a, .mobile-panel button';
+
+/* open/close */
+function openDrawer(){
+  drawer.setAttribute('data-open','true');
+  drawer.setAttribute('aria-hidden','false');
+  hamburger.setAttribute('aria-expanded','true');
+  const f = drawer.querySelector(focusableSelector);
+  if (f) f.focus();
+  document.addEventListener('keydown', onKeydown);
+  document.addEventListener('focus', trapFocus, true);
+}
+function closeDrawer(){
+  drawer.setAttribute('data-open','false');
+  drawer.setAttribute('aria-hidden','true');
+  hamburger.setAttribute('aria-expanded','false');
+  // close the accordion when closing drawer for predictable state
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+  hamburger.focus();
+  document.removeEventListener('keydown', onKeydown);
+  document.removeEventListener('focus', trapFocus, true);
+}
+
+/* handlers */
+if (hamburger) hamburger.addEventListener('click', ()=>{ const open = drawer.getAttribute('data-open') === 'true'; open ? closeDrawer() : openDrawer(); });
+if (mobileClose) mobileClose.addEventListener('click', closeDrawer);
+if (backdrop) backdrop.addEventListener('click', closeDrawer);
+function onKeydown(e){ if (e.key === 'Escape') closeDrawer(); }
+function trapFocus(e){
+  if (!drawer || drawer.getAttribute('data-open') !== 'true') return;
+  if (!drawer.contains(e.target)){
+    e.stopPropagation();
+    const f = drawer.querySelector(focusableSelector);
+    if (f) f.focus();
+  }
+}
+
+/* Improved accordion toggle: smooth height animation and aligned layout */
+if (accordionToggle && mobileSublist){
+  // helper to open/close with animation
+  function setSublistOpen(open){
+    accordionToggle.setAttribute('aria-expanded', String(open));
+    mobileSublist.setAttribute('aria-hidden', String(!open));
+    if (open){
+      // allow content to determine height for smooth expansion
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+      // rotate chevron visually
+      accordionToggle.querySelector('.chev').style.transform = 'rotate(-180deg)';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+      accordionToggle.querySelector('.chev').style.transform = '';
+    }
+  }
+
+  // click handler
+  accordionToggle.addEventListener('click', ()=>{
+    const isOpen = accordionToggle.getAttribute('aria-expanded') === 'true';
+    setSublistOpen(!isOpen);
+  });
+
+  // keyboard activate
+  accordionToggle.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accordionToggle.click(); } });
+
+  // initialize closed
+  setSublistOpen(false);
+
+  // when images/fonts change size, re-calc max-height if open
+  window.addEventListener('resize', ()=>{
+    if (mobileSublist.getAttribute('aria-hidden') === 'false'){
+      mobileSublist.style.maxHeight = mobileSublist.scrollHeight + 'px';
+    } else {
+      mobileSublist.style.maxHeight = '0px';
+    }
+
+    // on desktop resize, fully reset drawer/accordion states
+    if (window.innerWidth > 1024){
+      closeDrawer();
+    }
+  });
+}
+
+/* initial states */
+document.addEventListener('DOMContentLoaded', ()=>{
+  if (drawer){ drawer.setAttribute('data-open','false'); drawer.setAttribute('aria-hidden','true'); }
+  if (accordionToggle) accordionToggle.setAttribute('aria-expanded','false');
+  if (mobileSublist){ mobileSublist.setAttribute('aria-hidden','true'); mobileSublist.style.maxHeight = '0px'; }
+});
+</script>
+<!-- ===== Courses Hero — full drop-in section (copy/paste) ===== -->
+<!-- If Inter is already loaded site-wide, remove the <link> to avoid duplicate requests -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<section class="courses-hero" aria-label="Courses hero">
+  <div class="hero-burbles" aria-hidden="true">
+    <div class="burble burble-1"></div>
+    <div class="burble burble-2"></div>
+    <div class="burble burble-3"></div>
+  </div>
+
+  <div class="courses-hero-container">
+    <div class="hero-text">
+      <h1 class="heading-font">Our Courses</h1>
+      <p class="lead">
+        From foundational skills to exam success — every lesson is personalised, engaging, and built around your child’s exact needs.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#english" class="cta">Explore All Courses <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-media" role="img" aria-label="Happy student learning">
+      <picture>
+        <!-- replace these with real optimized images -->
+        <source srcset="images/15+ Tips For Traveling With Children Of Any Age (Enjoy With Family) Check more at https___technokickweb_com_15-tips-for-traveling-with-children-of-any-age-enjoy-with-family_6.jfif" type="image/webp">
+        <source srcset="imageS/15+ Tips For Traveling With Children Of Any Age (Enjoy With Family) Check more at https___technokickweb_com_15-tips-for-traveling-with-children-of-any-age-enjoy-with-family_6.jfif" type="image/jpeg">
+        <img src="images/15+ Tips For Traveling With Children Of Any Age (Enjoy With Family) Check more at https___technokickweb_com_15-tips-for-traveling-with-children-of-any-age-enjoy-with-family_6.jfif" alt="Happy student learning" loading="lazy" decoding="async" width="1200" height="760">
+      </picture>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ===== Global typography / tokens (ensures parity with other pages) ===== */
+  :root{
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --h1: clamp(34px, 4.8vw, 56px);   /* site H1 token */
+    --lead: 18px;
+    --body: 16px;
+
+    --royal: #5b21b6;
+    --burnt: #ea580c;
+    --gold: #d4af37;
+
+    --shadow-soft: 0 20px 50px rgba(16,24,40,0.06);
+    --max-width: 1280px;
+    --transition: 300ms cubic-bezier(.2,.9,.3,1);
+  }
+
+  /* base reset for this block (won't conflict if you already have site-wide rules) */
+  .courses-hero, .courses-hero * { box-sizing: border-box; }
+  html, body { font-family: var(--font-sans); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+  /* heading + lead */
+  .heading-font { font-family: var(--font-sans); font-weight: 800; font-size: var(--h1); line-height: 1.05; letter-spacing: -0.02em; color: #111827; margin: 0 0 18px 0; }
+  .lead { font-size: var(--lead); color: #4b5563; margin: 0 0 28px 0; max-width: 560px; line-height: 1.6; }
+
+  /* container & layout */
+  .courses-hero {
+    background: linear-gradient(180deg, #f1eefd 0%, #f8f4ff 100%);
+    padding: 88px 0 56px;          /* tightened vertical spacing to match other heroes */
+    position: relative;
+    overflow: hidden;
+    min-height: 520px;             /* lower than original 680 so it reads as a hero section */
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-burbles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .burble { position: absolute; border-radius: 48% 52% 40% 60%; filter: blur(16px); mix-blend-mode: screen; opacity: 0.85; animation: floatSlow 22s ease-in-out infinite; }
+  .burble-1 { width: 620px; height: 420px; left: -12%; top: -8%; background: radial-gradient(circle at 30% 40%, rgba(91,33,182,0.95), rgba(234,88,12,0.18)); }
+  .burble-2 { width: 420px; height: 340px; right: 6%; top: 22%; background: radial-gradient(circle at 70% 30%, rgba(212,175,37,0.85), rgba(91,33,182,0.14)); animation-delay: 3s; }
+  .burble-3 { width: 140px; height: 140px; right: 16%; bottom: 24%; background: radial-gradient(circle, rgba(234,88,12,0.92), transparent); animation-delay: 6s; }
+
+  @keyframes floatSlow { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-20px) rotate(6deg); } }
+
+  .courses-hero-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* left column */
+  .hero-text { z-index: 5; }
+  .hero-actions { margin-top: 18px; }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--royal);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--body);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* right column - media */
+  .hero-media {
+    position: relative;
+    height: 440px;                 /* tuned to match other hero sizes */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 36px 80px -18px rgba(91,33,182,0.30);
+    transition: var(--transition);
+  }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1s cubic-bezier(.34,1.56,.64,1); }
+  .hero-media:hover img { transform: scale(1.06); }
+
+  /* ensures hero headings use the same scale even if a page overrides them */
+  section[class$="-hero"] .heading-font,
+  section[class*="hero"] .heading-font {
+    font-size: var(--h1);
+    font-weight: 800;
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .burble, .hero-media img { animation: none !important; transition: none !important; transform: none !important; }
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .courses-hero-container { grid-template-columns: 1fr; gap: 28px; padding: 0 28px; }
+    .hero-media { height: 320px; }
+    .heading-font { font-size: clamp(28px, 6.6vw, 40px); }
+    .lead { font-size: 16px; line-height: 1.7; max-width: 100%; }
+  }
+
+  @media (max-width: 480px) {
+    .courses-hero { padding: 48px 0 36px; min-height: auto; }
+    .hero-media { height: 220px; }
+    .heading-font { font-size: clamp(24px, 8.5vw, 32px); line-height: 1.06; }
+    .lead { font-size: 15px; line-height: 1.6; }
+    .burble { display: none; }
+  }
+  /* ===== hero paragraph parity (drop into main stylesheet AFTER other hero CSS) ===== */
+
+/* Apply to every hero variant so they match your site body */
+section[class$="-hero"] .lead,
+section[class$="-hero"] .hero-text p,
+section[class*="hero"] .hero-text p,
+.about-hero-text p,
+.courses-hero .lead,
+.how-hero .lead,
+.policy-hero .lead {
+  font-size: var(--body, 16px);   /* use site token when available, fallback to 16px */
+  line-height: 1.5;              /* match the rest of your pages */
+  color: #4b5563;                /* keep the muted slate colour */
+  margin: 0 0 20px 0;            /* consistent spacing below paragraphs */
+  max-width: 560px;              /* keep measure consistent */
+}
+
+/* mobile tweak so text doesn't feel tight */
+@media (max-width: 480px) {
+  section[class$="-hero"] .lead,
+  section[class*="hero"] .hero-text p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
+/* --- Emergency (if your site loads hero CSS after this and still overrides) ---
+Uncomment only if needed (short-term). Better: ensure this block loads last. */
+/*
+section[class$="-hero"] .lead,
+section[class$="-hero"] .hero-text p {
+  font-size: var(--body,16px) !important;
+  line-height: 1.5 !important;
+}
+*/
+</style>
+
+    <!-- ENGLISH / ELA -->
+    <section id="english" class="course-section" style="background:#f8f4ff;">
+        <div class="course-grid">
+            <div class="course-text">
+                <h2 class="heading-font">English / ELA</h2>
+                <p>For UK students (English) and US/Canada students (ELA)</p>
+                <p>We stick to your curriculum and hold your hand as you take every step. From building strong reading habits to mastering writing and comprehension, our English and ELA programme is designed to give every child a solid foundation in communication. Whether your child is learning to express themselves clearly or preparing for exams, we meet them where they are.</p>
+                <div class="grade-badge">Available from Kindergarten / Pre-K upwards</div>
+                <a href="trial.html" class="cta" style="margin-top:40px; display:inline-flex;">Book a Free Trial for English</a>
+            </div>
+            <div class="course-image">
+                <img src="images/Mom and daughter using laptop for.jfif" alt="English lesson">
+            </div>
+        </div>
+    </section>
+
+    <!-- MATHEMATICS -->
+    <section id="maths" class="course-section">
+        <div class="course-grid">
+            <div class="course-image">
+                <img src="images/The Just-Right Mentoring Balance.jfif" alt="Maths lesson">
+            </div>
+            <div class="course-text">
+                <h2 class="heading-font">Mathematics</h2>
+                <p>Numbers don’t have to be scary. Our Mathematics programme breaks down concepts in a way that makes sense. From basic arithmetic all the way to more advanced problem solving. We build confidence, one lesson at a time.</p>
+                <div class="grade-badge">Available from K-12</div>
+                <a href="trial.html" class="cta" style="margin-top:40px; display:inline-flex;">Book a Free Trial for Maths</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCIENCE -->
+    <section id="science" class="course-section" style="background:#f8f4ff;">
+        <div class="course-grid">
+            <div class="course-text">
+                <h2 class="heading-font">Science</h2>
+                <p>Curiosity is a child’s greatest tool. Our Science programme encourages children to ask questions, explore and discover how the world around them works through fun and engaging lessons.</p>
+                <div class="grade-badge">Available K-12</div>
+                <a href="trial.html" class="cta" style="margin-top:40px; display:inline-flex;">Book a Free Trial for Science</a>
+            </div>
+            <div class="course-image">
+                <img src="images/how to writing unit.jfif" alt="Science lesson">
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="course-section">
+        <div class="course-grid">
+            <div class="course-text">
+                <h2 class="heading-font">History</h2>
+                <p>We bring history to life by helping students understand the events and people that shaped the world we live in today.</p>
+                <a href="trial.html" class="cta" style="margin-top:40px; display:inline-flex;">Book a Free Trial for History</a>
+            </div>
+            <div class="course-image">
+                <img src="images/Portrait of excited black teenager h.jfif" alt="History lesson">
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL STUDIES -->
+    <section id="social" class="course-section" style="background:#f8f4ff;">
+        <div class="course-grid">
+            <div class="course-image">
+                <img src="images/download (1).jfif" alt="Social Studies">
+            </div>
+            <div class="course-text">
+                <h2 class="heading-font">Social Studies</h2>
+                <p>From communities to cultures and civics — our Social Studies programme helps children understand their place in the world.</p>
+                <a href="trial.html" class="cta" style="margin-top:40px; display:inline-flex;">Book a Free Trial for Social Studies</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXAM PREPARATION – INDIVIDUAL SCROLL IDS + START BUTTONS -->
+    <section id="exams" class="course-section">
+        <div class="process-container" style="max-width:1280px;margin:0 auto;padding:0 40px;">
+            <h2 class="heading-font" style="text-align:center;font-size:52px;margin-bottom:80px;">Exam Preparation</h2>
+            <div class="exam-grid">
+
+                <!-- 11 PLUS -->
+                <div id="elevenplus" class="exam-card">
+                    <div class="exam-icon">📝</div>
+                    <h3>11 Plus (11+)</h3>
+                    <p>Targeted preparation to help students confidently approach the 11 Plus examination, covering verbal reasoning, non-verbal reasoning, English and Mathematics.</p>
+                    <a href="trial.html" class="cta">Begin 11+ Preparation</a>
+                </div>
+
+                <!-- KS2 SATs -->
+                <div id="ks2" class="exam-card">
+                    <div class="exam-icon">📋</div>
+                    <h3>KS2 SATs</h3>
+                    <p>Focused revision and practice to help Year 6 students feel fully prepared for their Key Stage 2 assessments.</p>
+                    <a href="trial.html" class="cta">Begin KS2 SATs Preparation</a>
+                </div>
+
+                <!-- GCSE -->
+                <div id="gcse" class="exam-card">
+                    <div class="exam-icon">🎓</div>
+                    <h3>GCSE</h3>
+                    <p>Structured support across core subjects to help students perform at their best in their GCSE examinations.</p>
+                    <a href="trial.html" class="cta">Begin GCSE Preparation</a>
+                </div>
+
+                <!-- A Level -->
+                <div id="alevel" class="exam-card">
+                    <div class="exam-icon">📚</div>
+                    <h3>A Level</h3>
+                    <p>In-depth tutoring for students navigating the demands of A Level study across a range of subjects.</p>
+                    <a href="trial.html" class="cta">Begin A Level Preparation</a>
+                </div>
+
+                <!-- SAT (US) -->
+                <div id="sat" class="exam-card">
+                    <div class="exam-icon">🇺🇸</div>
+                    <h3>SAT (US)</h3>
+                    <p>Comprehensive preparation to help students tackle the SAT with confidence — covering Math, Reading and Writing.</p>
+                    <a href="trial.html" class="cta">Begin SAT Preparation</a>
+                </div>
+
+                <!-- GMAS -->
+                <div id="gmas" class="exam-card">
+                    <div class="exam-icon">📍</div>
+                    <h3>GMAS (Georgia, US)</h3>
+                    <p>Targeted support to help students prepare for the Georgia Milestones Assessment System across core subject areas.</p>
+                    <a href="trial.html" class="cta">Begin GMAS Preparation</a>
+                </div>
+
+                <!-- Math Kangaroo -->
+                <div id="kangaroo" class="exam-card">
+                    <div class="exam-icon">🏆</div>
+                    <h3>Math Kangaroo</h3>
+                    <p>Fun, challenging and competitive — we prepare students for the internationally recognised Math Kangaroo competition with problem-solving strategies and practice questions.</p>
+                    <a href="trial.html" class="cta">Begin Math Kangaroo Preparation</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- SAFEGUARDING BANNER -->
+    <div class="safeguarding-banner">
+        <div style="max-width:920px; margin:0 auto;">
+            <h2 class="heading-font" style="font-size:42px; color: white;">Safeguarding &amp; Child Safety</h2>
+            <p style="font-size:21px; line-height:1.8; margin:32px 0;">
+                At Nurturebox Edu, the safety and wellbeing of every learner is our highest priority. We are committed to providing a secure, respectful, and professionally supervised online learning environment for all students.
+            </p>
+            <p style="font-size:19px; line-height:1.8;">
+                Our safeguarding practices include DBS-checked academic oversight, professionally trained tutors, secure online platforms, and monitored sessions. We work closely with parents to ensure every child learns in a safe, supportive environment.<br><br>
+                <strong>If you would like to learn more or request a full copy of our safeguarding policy, please visit our <a href="policies.html" style="color:white; text-decoration:underline;">Policies page</a>.</strong>
+            </p>
+        </div>
+    </div>
+
+<style>
+    
+        /* ==================== FOOTER ==================== */
+        .footer-top {
+            background: #111827;
+            color: white;
+            padding: 80px 40px 60px;
+        }
+        .footer-top-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer-cta {
+            font-size: 28px;
+            line-height: 1.2;
+            max-width: 460px;
+        }
+        .footer-cta span { color: var(--gold); }
+        .footer-top-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-btn {
+            padding: 18px 42px;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: all 0.4s;
+        }
+        .footer-btn.primary { background: var(--royal-purple); color: white; }
+        .footer-btn.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .footer-btn:hover { transform: translateY(-4px); }
+        .main-footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 100px 40px 60px;
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+        @media (min-width: 768px) {
+            .footer-container { grid-template-columns: 2fr 1fr 1fr 1fr; }
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 24px;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .footer-col a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: white; }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .footer-logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            color: #111827;
+            transform: scale(1.1);
+        }
+        .footer-bottom {
+            background: #0a0f1c;
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+</style>
+    <!-- FOOTER -->
+    <footer>
+       
+        <div class="main-footer">
+            <div class="footer-container">
+                <div>
+                  <div class="footer-logo">
+  <a href="/" class="footer-logo-link" aria-label="Nurture Box Edu home">
+    <img
+      src="images/logo.png"
+      srcset="images/logo.png 2x"
+      alt="Nurture Box Edu"
+      class="footer-logo-img"
+    />
+  </a>
+</div>
+<style>
+  .footer-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 0; /* no gap since there is only the image */
+}
+/* keep the link as an inline-flex for alignment & hit-area */
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-logo-img {
+  display: block;
+  height: clamp(120px, 27vw, 140px); /* much bigger */
+  width: auto;
+  max-width: 520px; /* prevents it stretching too wide */
+  object-fit: contain;
+  flex-shrink: 0;
+}
+/* small-screen tweak */
+@media (max-width: 420px) {
+  .footer-logo-img { height: clamp(32px, 8vw, 56px); max-width: 220px; }
+}
+
+/* ===========================
+   MEDIA QUERIES — PHONE (≤ 480px)
+   Applies to all page sections EXCEPT footer
+   =========================== */
+@media (max-width: 480px) {
+  /* NAVBAR / HEADER */
+  nav { height: 64px; }
+  nav.scrolled { height: 56px; }
+  .nav-container { padding: 0 14px; }
+  .logo-wordmark { height: clamp(28px, 12vw, 56px); max-width: 220px; }
+  .nav-menu { display: none !important; } /* ensure mobile menu used */
+  .hamburger { display: flex !important; }
+
+  /* HERO */
+  .courses-hero { padding: 40px 0 28px; min-height: auto; }
+  .courses-hero-container { grid-template-columns: 1fr; gap: 18px; padding: 0 20px; }
+  .heading-font { font-size: clamp(22px, 9.5vw, 32px); line-height: 1.06; }
+  .lead { font-size: 15px; line-height: 1.45; max-width: 100%; margin-bottom: 18px; }
+
+  /* hide burbles on small phones for performance & clarity */
+  .hero-burbles, .burble { display: none; }
+
+  /* hero media sizing */
+  .hero-media { height: 200px; border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(91,33,182,0.22); }
+  .hero-media img { object-position: center top; }
+
+  /* COURSES / SECTION GRID */
+  .course-section { padding: 36px 0; scroll-margin-top: 72px; }
+  .course-grid { grid-template-columns: 1fr; gap: 18px; padding: 0 18px; }
+  .course-image { border-radius: 12px; overflow: hidden; }
+  .course-image img { width: 100%; height: auto; display: block; }
+
+  /* course text spacing */
+  .course-text h2 { font-size: 28px; margin-bottom: 10px; }
+  .course-text p { font-size: 15px; line-height: 1.6; }
+
+  /* badges & ctas */
+  .grade-badge { padding: 6px 14px; font-size: 13px; margin-top: 18px; }
+  .cta { width: 100%; justify-content: center; padding: 12px 16px; font-size: 15px; border-radius: 12px; }
+
+  /* EXAM CARDS / GRID */
+  .exam-grid { grid-template-columns: 1fr; gap: 14px; padding: 0 18px; }
+  .exam-card { padding: 20px 16px; border-radius: 14px; }
+  .exam-icon { font-size: 36px; margin-bottom: 12px; }
+  .exam-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .exam-card p { font-size: 14px; line-height: 1.5; }
+
+  /* SAFEGUARDING BANNER */
+  .safeguarding-banner { padding: 36px 20px; border-radius: 16px; margin: 40px 18px; text-align: left; }
+  .safeguarding-banner h2 { font-size: 22px; }
+  .safeguarding-banner p { font-size: 14px; line-height: 1.6; }
+
+  /* anchor offsets for mobile to avoid hidden headings from sticky nav */
+  .course-section, .courses-hero, .exam-card { scroll-margin-top: 88px; }
+
+  /* reduce heavy shadows for battery & perf */
+  .hero-image, .hero-media, .course-image, .exam-card { box-shadow: 0 10px 30px rgba(91,33,182,0.10); }
+
+  /* accessibility: increase hit area on list links */
+  .mobile-link, .cta { min-height: 44px; }
+
+  /* ensure images are performant & responsive on phones */
+  img { max-width: 100%; height: auto; display: block; }
+}
+
+/* ===========================
+   MEDIA QUERIES — iPad / TABLET (768px – 1024px)
+   Applies to all page sections EXCEPT footer
+   Targets iPad portrait & landscape
+   =========================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* NAVBAR */
+  nav { height: 76px; }
+  .nav-container { padding: 0 28px; }
+  .logo-wordmark { height: clamp(36px, 10vw, 96px); }
+
+  /* Desktop-like menu but with touch-friendly spacing */
+  .nav-menu { gap: 18px; }
+  .nav-link { padding: 10px 8px; font-size: 15px; }
+
+  /* HERO */
+  .courses-hero { padding: 84px 0 56px; min-height: 520px; }
+  .courses-hero-container { grid-template-columns: 1fr 1fr; gap: 34px; padding: 0 28px; }
+  .heading-font { font-size: clamp(36px, 6.6vw, 48px); }
+  .lead { font-size: 17px; max-width: 520px; }
+
+  /* moderate burble sizes for tablet */
+  .burble { filter: blur(20px); opacity: 0.9; }
+  .burble-1 { width: 560px; height: 360px; left: -8%; top: -6%; }
+  .burble-2 { width: 360px; height: 300px; right: 6%; top: 18%; }
+  .burble-3 { width: 120px; height: 120px; right: 14%; bottom: 20%; }
+
+  /* hero media sizing */
+  .hero-media { height: 380px; border-radius: 18px; }
+  .hero-media img { object-position: center center; }
+
+  /* COURSES / SECTION GRID */
+  .course-section { padding: 100px 0; }
+  .course-grid { grid-template-columns: 1fr 1fr; gap: 34px; padding: 0 28px; align-items: start; }
+  .course-image { border-radius: 20px; }
+  .course-image img { height: 100%; object-fit: cover; display: block; }
+
+  /* course text */
+  .course-text h2 { font-size: 36px; }
+  .course-text p { font-size: 16px; line-height: 1.7; }
+
+  /* badge & CTA */
+  .grade-badge { font-size: 14px; padding: 8px 18px; }
+  .cta { padding: 10px 20px; font-size: 15px; border-radius: 14px; }
+
+  /* EXAM GRID — use 2 columns when space allows */
+  .exam-grid { grid-template-columns: repeat(2, minmax(320px, 1fr)); gap: 20px; padding: 0 28px; }
+  .exam-card { padding: 32px 28px; border-radius: 20px; }
+  .exam-icon { font-size: 44px; }
+
+  /* SAFEGUARDING BANNER */
+  .safeguarding-banner { padding: 84px 48px; border-radius: 32px; margin: 60px 28px; }
+  .safeguarding-banner h2 { font-size: 36px; }
+  .safeguarding-banner p { font-size: 17px; }
+
+  /* anchor offsets for tablet */
+  .course-section, .courses-hero, .exam-card { scroll-margin-top: 96px; }
+
+  /* slight shadow & smoother hover effect */
+  .hero-media:hover img { transform: scale(1.04); }
+  .exam-card:hover { transform: translateY(-8px); transition: transform 220ms ease; }
+
+  /* ensure images remain crisp on retina tablets */
+  img { max-width: 100%; height: auto; display: block; }
+}
+
+/* ===========================
+   Small tweak: mid-phone / large-phones (481px – 767px)
+   Keeps the layout readable on larger phones & small phablets
+   =========================== */
+@media (min-width: 481px) and (max-width: 767px) {
+  .courses-hero { padding: 56px 0 40px; min-height: 420px; }
+  .courses-hero-container { grid-template-columns: 1fr; gap: 20px; padding: 0 20px; }
+  .hero-media { height: 280px; border-radius: 14px; }
+  .heading-font { font-size: clamp(26px, 7vw, 38px); }
+  .lead { font-size: 16px; max-width: 520px; }
+
+  .course-grid { grid-template-columns: 1fr; gap: 20px; padding: 0 20px; }
+  .course-image { height: auto; border-radius: 14px; }
+  .exam-grid { grid-template-columns: 1fr 1fr; gap: 14px; padding: 0 20px; }
+  .exam-card { padding: 22px; border-radius: 16px; }
+  .safeguarding-banner { padding: 48px 28px; margin: 48px 20px; border-radius: 20px; }
+  .cta { padding: 12px 18px; border-radius: 12px; }
+  .grade-badge { font-size: 13px; padding: 6px 16px; }
+  .hero-burbles { display: block; }
+}
+</style>
+                    <p style="max-width:280px; color:#94a3b8;">Personalised 1-on-1 Online Tutoring — Built Around Your Child. Serving families across the UK, the US, Canada, Australia and Asia.</p>
+                         
+                    <div class="footer-social">
+                 <!-- Font Awesome (CDN) - include once in your <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Social links -->
+<div class="social-links" style="display:flex; gap:10px; align-items:center;">
+  <!-- Facebook -->
+  <a href="https://www.facebook.com/profile.php?id=61561152778186"
+     target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="text-decoration:none;">
+    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+  </a>
+
+  <!-- TikTok -->
+  <a href="https://www.tiktok.com/@nurturebox_edu?_r=1&_t=ZS-94bgpN7flgO"
+     target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="text-decoration:none;">
+    <i class="fab fa-tiktok" aria-hidden="true"></i>
+  </a>
+
+  <!-- LinkedIn (kept your two examples, added rel & aria) -->
+  <a href="https://www.linkedin.com/in/deborah-lawanson-0a51461a5" target="_blank"
+     rel="noopener noreferrer" aria-label="LinkedIn - Deborah Lawanson" style="text-decoration:none;">
+    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+  </a>
+
+</div>
+<style>
+  .social-links a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #8a2be2 !important; /* purple */
+}
+</style>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Courses</h4>
+                  
+                 <a href="#maths" >Mathematics</a>
+            <a href="#english" >English</a>
+            <a href="#science">Science</a>
+            <a href="#history">History</a>
+            <a href="#social" >Social Studies</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="work.html">How It Works</a>
+                    <a href="about.html">About Us</a>
+                    <a href="about.html#team">Our Team</a>
+                    <a href="blog.html">Blog &amp; Resources</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="tel:+447827183275">+44 7827 183275 (UK)</a>
+                    <a href="tel:+2349077755476">+234 907 775 5476 (Nigeria)</a>
+                    <a href="#">admin@nurtureboxedu.com</a>
+              
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Company Registration: <strong style="color:var(--gold);">15826301</strong> •
+            © 2025 NurtureBox Edu Ltd. All Rights Reserved
+        </div>
+    </footer>
+    <!-- IMPACT, TEAM, FOOTER (full previous code) -->
+    <!-- ... (the rest of the code is the same as your last version to keep everything you liked) ... -->
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+        });
+        console.log('%c✅ COURSES PAGE UPDATED — Navbar now scrolls perfectly to every exam section + Book Free Trial button added under Science + Start buttons on every exam card. Everything you asked for is now live ❤️', 'color:#D4AF37; font-weight:700; font-size:16px;');
+    </script>
+     <style>
+      /* == Footer logo overrides (phones + iPad/tablet only) ==
+   Paste this at the END of your stylesheet so it overrides previous rules. */
+
+/* Phones — up to 480px */
+@media screen and (max-width: 480px) {
+  .footer-logo-img {
+    /* bigger on phones than your current small-screen tweak */
+    height: clamp(186px, 14vw, 110px) !important;
+    max-width: 360px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+/* iPad / tablet — 481px to 1024px */
+@media screen and (min-width: 481px) and (max-width: 1024px) {
+  .footer-logo-img {
+    /* noticeably larger for tablets */
+    height: clamp(140px, 22vw, 220px) !important;
+    max-width: 720px !important;
+    width: auto !important;
+    object-fit: contain !important;
+  }
+
+  .footer-logo {
+    align-items: center !important;
+    margin-bottom: 20px !important;
+  }
+}
+    </style>
+</body>
+</html>
